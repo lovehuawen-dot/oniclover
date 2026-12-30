@@ -1,773 +1,352 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAF4E6">
-<meta name="description" content="🍀 오니클로버 공식 인터랙티브 홈페이지 — 네 마음에 필요한 한 조각을 찾아줄게! 캐릭터 도감 35명, 《해피타운과 검은 유혹》 1~8화 동화책, 로고송·주제곡과 리릭 뮤직비디오, 유튜브 채널 분석, 로블록스 8종 월드, 굿즈·부스를 만나 보세요.">
-<meta property="og:title" content="🍀 오니클로버 — 네 마음에 필요한 한 조각을 찾아줄게!">
-<meta property="og:description" content="희망 · 믿음 · 사랑 · 행운 — 네잎클로버 지팡이 네 조각을 모아 해피타운을 지키는 히어로 로버의 공식 홈페이지.">
-<meta property="og:type" content="website">
-<title>🍀 오니클로버 — 네 마음에 필요한 한 조각을 찾아줄게!</title>
-<link rel="icon" type="image/webp" href="assets/logo_clover_crown.webp">
-<link rel="preload" as="font" type="font/woff" href="fonts/JalnanGothic.woff" crossorigin>
-<link rel="preload" as="font" type="font/woff" href="fonts/CookieRun.woff" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오니클로버 | 네 마음에 필요한 한 조각을 찾아줄게</title>
+<meta name="description" content="네잎클로버 지팡이의 네 조각으로 해피타운의 행복을 지키는 로버와 친구들의 이야기. 오니클로버 공식 홈페이지.">
+<meta property="og:title" content="오니클로버">
+<meta property="og:description" content="네 마음에 필요한 한 조각을 찾아줄게">
+<meta property="og:image" content="https://lovehuawen-dot.github.io/oniclover/assets/logo_oniclover.webp">
+<meta name="theme-color" content="#FAF9F5">
+<link rel="icon" type="image/png" href="assets/clover_icon.png">
+<link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="topbar" id="topbar">
-  <div class="topbar-in">
-    <a class="brand" href="#hero" aria-label="오니클로버 처음으로">
-      <img src="assets/logo_clover_crown.webp" alt="" width="520" height="602">
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="오니클로버 처음으로">
+      <img src="assets/clover_icon.png" alt="" width="30" height="35">
       <span>오니클로버</span>
     </a>
-    <nav class="nav" aria-label="주요 섹션">
-      <a href="#pieces">4조각</a>
-      <a href="#characters">캐릭터</a>
-      <a href="#story">동화책</a>
-      <a href="#music">음악</a>
-      <a href="#analytics">분석</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#pieces">소개</a>
+      <a href="#friends">동물즈</a>
+      <a href="#story">이야기</a>
       <a href="#roblox">로블록스</a>
-      <a href="#goods">굿즈</a>
-      <a href="#faq">안내</a>
     </nav>
-    <button class="play-toggle" id="playToggle" type="button" aria-pressed="true" aria-label="캐릭터 놀이 켜기 또는 끄기">
-      <span class="play-toggle-knob" aria-hidden="true">🍀</span>
-      <span class="play-toggle-label">캐릭터 놀이 <b>ON</b></span>
-    </button>
   </div>
-  <nav class="nav-mobile" aria-label="모바일 섹션 이동">
-    <a href="#pieces">🍀 4조각</a>
-    <a href="#characters">캐릭터</a>
-    <a href="#story">동화책</a>
-    <a href="#music">음악</a>
-    <a href="#analytics">분석</a>
-    <a href="#roblox">로블록스</a>
-    <a href="#goods">굿즈</a>
-    <a href="#faq">안내</a>
-  </nav>
 </header>
 
 <main id="main">
 
   <!-- ============ HERO ============ -->
-  <section class="hero" id="hero" aria-labelledby="heroTitle">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">🍀 ONICLOVER · OFFICIAL HOME</p>
-        <img class="hero-logo" src="assets/logo_oniclover.webp" alt="오니클로버 공식 로고" width="720" height="457">
-        <h1 id="heroTitle">네 마음에 필요한<br><span class="hl">한 조각</span>을 찾아줄게!</h1>
-        <p class="hero-sub">희망 · 믿음 · 사랑 · 행운 — 네잎클로버 지팡이 네 조각을 모아 해피타운의 행복을 지키는 히어로, <b>로버</b>의 이야기.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#story">해피타운 탐험하기</a>
-          <a class="btn btn-ghost" href="#roblox">로블록스 8종 바로가기</a>
-        </div>
-        <ul class="hero-facts" aria-label="오니클로버 한눈에 보기">
-          <li><b>1~8화</b><span>완결 동화책</span></li>
-          <li><b>캐릭터 35명</b><span>도감 화풍 통일</span></li>
-          <li><b>노래 3곡</b><span>+ 리릭 뮤직비디오</span></li>
-          <li><b>8종</b><span>로블록스 월드</span></li>
-        </ul>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="eyebrow">오니클로버 공식 홈페이지</p>
+      <h1 id="heroTitle">네 마음에 필요한<br><span class="hl">한 조각</span>을 찾아줄게</h1>
+      <p class="hero-sub">네잎클로버 지팡이의 네 조각으로 해피타운의 행복을 지키는 로버와 친구들의 이야기.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#pieces">해피타운 구경하기</a>
+        <a class="btn btn-ghost" href="#roblox">로블록스 해보기</a>
+      </div>
+    </div>
+
+    <div class="hero-stage">
+      <div class="stage" id="stage" data-theme="rover">
+        <span class="stage-glow" aria-hidden="true"></span>
+        <span class="stage-dot stage-dot-a" aria-hidden="true"></span>
+        <span class="stage-dot stage-dot-b" aria-hidden="true"></span>
+        <p class="stage-bubble" id="stageBubble" role="status" aria-live="polite"></p>
+        <button class="stage-char" id="stageChar" type="button" aria-label="로버에게 인사해 보기">
+          <img id="stageImg" src="assets/critter_rover.webp" alt="로버" width="460" height="620" draggable="false">
+        </button>
       </div>
 
-      <div class="stage" id="stage">
-        <div class="stage-hills" aria-hidden="true"></div>
-        <img class="stage-clover" src="assets/logo_clover_crown.webp" alt="오니클로버 크라운 클로버 심볼" width="520" height="602">
-        <div class="critter-layer" id="critterLayer"></div>
-        <p class="stage-hint" id="stageHint">🍀 캐릭터를 눌러 인사해 보거나, 꾹 잡고 끌어 옮겨 보세요!</p>
-        <button class="roam-toggle" id="roamToggle" type="button" aria-pressed="false">🪄 전체 화면에서 놀기</button>
-        <noscript><p class="stage-noscript">자바스크립트를 켜면 로버·냥고·늑이·실멍이 살아 움직여요!</p></noscript>
+      <div class="stage-pills" role="tablist" aria-label="동물즈 친구 고르기">
+        <button class="pill is-on" type="button" role="tab" aria-selected="true" data-key="rover"><img src="assets/critter_rover.webp" alt="" width="460" height="620"><span>로버</span></button>
+        <button class="pill" type="button" role="tab" aria-selected="false" data-key="nyango"><img src="assets/critter_nyango.webp" alt="" width="375" height="620"><span>냥고</span></button>
+        <button class="pill" type="button" role="tab" aria-selected="false" data-key="neuki"><img src="assets/critter_neuki.webp" alt="" width="404" height="620"><span>늑이</span></button>
+        <button class="pill" type="button" role="tab" aria-selected="false" data-key="silmeong"><img src="assets/critter_silmeong.webp" alt="" width="398" height="620"><span>실멍</span></button>
+      </div>
+      <p class="stage-hint">친구를 누르면 인사해요</p>
+    </div>
+  </section>
+
+  <!-- ============ 01 네잎클로버 네 조각 ============ -->
+  <section class="section" id="pieces" aria-labelledby="piecesTitle" style="--accent:#3FA968;--accent-ink:#217A45;--tint:#E8F5EA">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">네잎클로버 네 조각</p>
+        <h2 id="piecesTitle">네 조각을 고르면, 마음이 열려요</h2>
+        <p class="sec-sub">로버는 네잎클로버 지팡이로 상대의 마음을 읽고, 필요한 조각을 골라 마법을 써요.</p>
+      </header>
+
+      <div class="piece-tabs reveal" role="tablist" aria-label="네잎클로버 네 조각">
+        <button class="piece is-on" type="button" role="tab" aria-selected="true" data-key="hope" style="--c:#3FA968;--t:#E8F5EA">
+          <span class="piece-ico" aria-hidden="true">🌱</span>
+          <b>희망</b>
+          <small>아직 피지 않은 내일을 믿는 힘</small>
+        </button>
+        <button class="piece" type="button" role="tab" aria-selected="false" data-key="trust" style="--c:#3F97DC;--t:#E8F2FC">
+          <span class="piece-ico" aria-hidden="true">🤝</span>
+          <b>믿음</b>
+          <small>흔들려도 서로를 놓지 않는 마음</small>
+        </button>
+        <button class="piece" type="button" role="tab" aria-selected="false" data-key="love" style="--c:#EC5F8D;--t:#FDEBF2">
+          <span class="piece-ico" aria-hidden="true">💗</span>
+          <b>사랑</b>
+          <small>가장 약해 보여도 가장 강한 마법</small>
+        </button>
+        <button class="piece" type="button" role="tab" aria-selected="false" data-key="luck" style="--c:#D99B00;--t:#FFF4D6">
+          <span class="piece-ico" aria-hidden="true">🍀</span>
+          <b>행운</b>
+          <small>네 조각이 모일 때 찾아오는 선물</small>
+        </button>
+      </div>
+
+      <div class="piece-panel reveal" id="piecePanel" role="tabpanel" aria-live="polite">
+        <p class="piece-kicker" id="pieceKicker">첫 번째 조각</p>
+        <h3 class="piece-name" id="pieceName">희망</h3>
+        <blockquote class="piece-quote" id="pieceQuote">“작은 씨앗 하나가 봄을 부르듯, 희망은 오늘을 견디게 해.”</blockquote>
+        <p class="piece-desc" id="pieceDesc">해피타운이 어두워져도 로버는 먼저 내일의 빛을 떠올려요. 희망의 조각은 지친 친구의 등을 살며시 밀어 주는 마법이에요.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ MARQUEE ============ -->
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span>🍀 희망</span><i>·</i><span>믿음</span><i>·</i><span>사랑</span><i>·</i><span>행운</span><i>·</i><span>오니클로버</span><i>·</i><span>동물즈</span><i>·</i><span>해피타운</span><i>·</i>
-        </div>
-        <div class="marquee-group">
-          <span>🍀 희망</span><i>·</i><span>믿음</span><i>·</i><span>사랑</span><i>·</i><span>행운</span><i>·</i><span>오니클로버</span><i>·</i><span>동물즈</span><i>·</i><span>해피타운</span><i>·</i>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-  <!-- ============ 00 · 10대 기둥 ============ -->
-  <section class="section pillars" id="pillars" aria-labelledby="pillarsTitle">
+  <!-- ============ 02 동물즈 4인방 ============ -->
+  <section class="section section-white" id="friends" aria-labelledby="friendsTitle">
     <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">ONICLOVER AT A GLANCE</p>
-        <h2 class="sec-title" id="pillarsTitle">🍀 오니클로버 10대 기둥</h2>
-        <p class="sec-sub">컨셉부터 로블록스까지 — 오니클로버의 열 가지 기둥을 한눈에 체크! 버튼을 누르면 이 페이지의 해당 칸으로 바로 내려가요.</p>
+      <header class="sec-head reveal">
+        <p class="eyebrow">동물즈 4인방</p>
+        <h2 id="friendsTitle">해피타운을 지키는 네 친구</h2>
+        <p class="sec-sub">로버, 냥고, 늑이, 실멍. 서로 다른 매력으로 해피타운을 채워요.</p>
       </header>
 
-      <ol class="pillar-grid" data-reveal>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">📜</span><div class="pillar-body"><span class="pillar-no">기둥 01</span><h3 class="pillar-name">컨셉 · 시놉시스</h3><p class="pillar-note">《해피타운과 검은 유혹》 · 시크릿 85레벨 히어로 로버 · 희망·믿음·사랑·행운 4조각</p></div><a class="pillar-go" href="#story">보기 →</a></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">🍀</span><div class="pillar-body"><span class="pillar-no">기둥 02</span><h3 class="pillar-name">캐릭터 도감 35명</h3><p class="pillar-note">도감 27명 + 스토리·가족·친구 8명 · 시안 4명</p></div><a class="pillar-go" href="#characters">보기 →</a></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">🏷️</span><div class="pillar-body"><span class="pillar-no">기둥 03</span><h3 class="pillar-name">로고 4종</h3><p class="pillar-note">오니클로버 v2 · 크라운 클로버 · 동물즈 A안 · 악마즈 v2</p></div><a class="pillar-go" href="#logos">보기 →</a></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">🎵</span><div class="pillar-body"><span class="pillar-no">기둥 04</span><h3 class="pillar-name">로고송 · 주제곡 · 뮤직비디오</h3><p class="pillar-note">로고송 1 + 주제곡 2 바로 재생 · 리릭 MV v6 정본 65컷 하이라이트</p></div><a class="pillar-go" href="#music">보기 →</a></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">📖</span><div class="pillar-body"><span class="pillar-no">기둥 05</span><h3 class="pillar-name">동화책 1~8화</h3><p class="pillar-note">《해피타운과 검은 유혹》 1~8화 완결 · 1화 시안 포함</p></div><a class="pillar-go" href="#story">보기 →</a></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">🎁</span><div class="pillar-body"><span class="pillar-no">기둥 06</span><h3 class="pillar-name">피규어 · 굿즈 · 부스</h3><p class="pillar-note">피규어 박스 5종 · 스티커 · 다꾸 다이어리 · 박람회 부스</p></div><a class="pillar-go" href="#goods">보기 →</a></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">📱</span><div class="pillar-body"><span class="pillar-no">기둥 07</span><h3 class="pillar-name">허브</h3><p class="pillar-note">Pickle 앱 안에서 여는 미니앱 3종 — 로블록스 허브 · 영어 스튜디오 · 캐릭터 도감</p></div><span class="pillar-badge">Pickle 앱</span></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">🏠</span><div class="pillar-body"><span class="pillar-no">기둥 08</span><h3 class="pillar-name">공식 홈페이지</h3><p class="pillar-note">지금 보고 있는 오니클로버 공식 인터랙티브 홈페이지</p></div><span class="pillar-badge on">이 페이지</span></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">📊</span><div class="pillar-body"><span class="pillar-no">기둥 09</span><h3 class="pillar-name">유튜브 채널 분석</h3><p class="pillar-note">구독자 1.33만 · 영상 103개 · 조회수 TOP 6 차트 · 손그림 MV 공식</p></div><a class="pillar-go" href="#analytics">보기 →</a></li>
-        <li class="pillar"><span class="pillar-ico" aria-hidden="true">🎮</span><div class="pillar-body"><span class="pillar-no">기둥 10</span><h3 class="pillar-name">로블록스 게임 8종</h3><p class="pillar-note">클로버 타워 v36부터 99 나이트 30일 생존 v2까지 · 전부 비공개 테스트</p></div><a class="pillar-go" href="#roblox">보기 →</a></li>
-      </ol>
+      <ul class="friends">
+        <li class="friend friend-rover reveal">
+          <div class="friend-pic"><img src="assets/chars/rover.webp" alt="로버" width="540" height="720" loading="lazy"></div>
+          <h3>로버</h3>
+          <p class="friend-role">오니클로버 주인공</p>
+          <p class="friend-desc">상대의 마음을 읽고 필요한 조각을 골라 마법을 써요.</p>
+        </li>
+        <li class="friend friend-nyango reveal">
+          <div class="friend-pic"><img src="assets/chars/nyango.webp" alt="냥고" width="540" height="720" loading="lazy"></div>
+          <h3>냥고</h3>
+          <p class="friend-role">동물즈 둘째, 태양의 아이</p>
+          <p class="friend-desc">우산을 방패로 쓰는 고양이 소녀예요. 말끝마다 ‘냥’을 붙여요.</p>
+        </li>
+        <li class="friend friend-neuki reveal">
+          <div class="friend-pic"><img src="assets/chars/neuki.webp" alt="늑이" width="540" height="720" loading="lazy"></div>
+          <h3>늑이</h3>
+          <p class="friend-role">동물즈 첫째, 달의 아이</p>
+          <p class="friend-desc">추리책을 든 냉정한 츤데레예요. 냥고를 무심한 척 챙겨요.</p>
+        </li>
+        <li class="friend friend-silmeong reveal">
+          <div class="friend-pic"><img src="assets/chars/silmeong.webp" alt="실멍" width="540" height="720" loading="lazy"></div>
+          <h3>실멍</h3>
+          <p class="friend-role">동물즈 막내, 새벽의 아이</p>
+          <p class="friend-desc">잠을 자며 회복하는 힐러예요. 하트 새싹에 물을 주는 꽃밭지기.</p>
+        </li>
+      </ul>
 
-      <div class="logo-strip" id="logos" data-reveal>
-        <h3 class="sub-title">🏷️ 공식 로고 4종</h3>
-        <p class="art-sub">오니클로버 전용 공식 로고 — 용도·컬러·규칙 한눈에! 다른 브랜드·채널 혼입 0건.</p>
-        <div class="logo-grid">
-          <figure class="logo-card">
-            <span class="logo-tile"><img src="assets/logo_oniclover.webp" alt="오니클로버 v2 공식 로고" width="720" height="457" loading="lazy"></span>
-            <h4 class="logo-name">오니클로버 v2</h4>
-            <span class="logo-use">대표 브랜드 로고</span>
-            <p class="logo-line"><b>용도</b> 포털·영상·굿즈 대표 마크<br><b>컬러</b> 클로버 그린 + 골드 크라운 + 반짝이<br><b>규칙</b> 오니클로버 채널·세계관 전용</p>
-          </figure>
-          <figure class="logo-card">
-            <span class="logo-tile"><img src="assets/logo_clover_crown.webp" alt="공식 팝아트 크라운 클로버 심볼" width="520" height="602" loading="lazy"></span>
-            <h4 class="logo-name">① 팝아트 크라운 클로버</h4>
-            <span class="logo-use">공식 심볼</span>
-            <p class="logo-line"><b>용도</b> 아이콘·뱃지·워터마크 심볼<br><b>컬러</b> 네잎클로버 그린 + 골드 왕관<br><b>규칙</b> 글자 없이 심볼만 쓰는 공식 엠블럼</p>
-          </figure>
-          <figure class="logo-card">
-            <span class="logo-tile"><img src="assets/logo_animalz.webp" alt="동물즈 확정 A안 로고" width="620" height="307" loading="lazy"></span>
-            <h4 class="logo-name">동물즈 (A안)</h4>
-            <span class="logo-use">동물즈 유닛 로고</span>
-            <p class="logo-line"><b>용도</b> 로버·냥고·늑이·실멍 팀 표기<br><b>컬러</b> 민트·옐로·코랄 파스텔 + 고양이 귀·꼬리<br><b>규칙</b> 동물즈 4인 등장 콘텐츠에만 사용</p>
-          </figure>
-          <figure class="logo-card">
-            <span class="logo-tile"><img src="assets/logo_devilz.webp" alt="악마즈 확정 로고" width="420" height="332" loading="lazy"></span>
-            <h4 class="logo-name">악마즈 v2</h4>
-            <span class="logo-use">악마즈 유닛 로고</span>
-            <p class="logo-line"><b>용도</b> 사이다 악마·대마왕 등 악마즈 표기<br><b>컬러</b> 핑크·퍼플 그라데이션 + 보라 방패·뿔·박쥐 날개<br><b>규칙</b> 악마즈 유닛 콘텐츠에만 사용</p>
-          </figure>
-        </div>
+      <div class="center reveal">
+        <button class="btn btn-soft" id="openDeck" type="button">전체 친구 35명 보기</button>
       </div>
     </div>
   </section>
 
-  <!-- ============ 01 · 네잎클로버 4조각 ============ -->
-  <section class="section pieces" id="pieces" data-piece="hope" aria-labelledby="piecesTitle">
+  <!-- ============ 03 동화책과 노래 ============ -->
+  <section class="section" id="story" aria-labelledby="storyTitle">
     <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">01 · 네잎클로버 지팡이</p>
-        <h2 class="sec-title" id="piecesTitle">네 조각을 고르면, 마음이 열려요</h2>
-        <p class="sec-sub">로버는 네잎클로버 지팡이로 상대의 마음을 읽고, <b>희망 · 믿음 · 사랑 · 행운</b> 중 필요한 조각을 골라 마법을 써요. 조각을 눌러 마음의 문구를 만나 보세요.</p>
+      <header class="sec-head reveal">
+        <p class="eyebrow">동화책과 노래</p>
+        <h2 id="storyTitle">《해피타운과 검은 유혹》</h2>
+        <p class="sec-sub">검은 유혹에 맞선 로버와 친구들의 이야기. 전 8화로 완결됐어요.</p>
       </header>
 
-      <div class="piece-stage" id="pieceStage" data-reveal>
-        <div class="piece-panel" id="piecePanel" role="tabpanel" aria-live="polite" aria-labelledby="pieceName">
-          <span class="piece-emoji" id="pieceEmoji" aria-hidden="true">🌱</span>
-          <p class="piece-kicker" id="pieceKicker">첫 번째 조각</p>
-          <h3 class="piece-name" id="pieceName">희망</h3>
-          <p class="piece-line" id="pieceLine">아직 피지 않은 내일을 믿는 힘</p>
-          <blockquote class="piece-quote" id="pieceQuote">“작은 씨앗 하나가 봄을 부르듯, 희망은 오늘을 견디게 해.”</blockquote>
-          <p class="piece-desc" id="pieceDesc">해피타운이 어두워져도 로버는 먼저 내일의 빛을 떠올려요. 희망의 조각은 지친 친구의 등을 살며시 밀어 주는 마법이에요.</p>
-        </div>
+      <div class="story-grid">
+        <article class="card story-card reveal">
+          <img class="story-cover" src="assets/poster.webp" alt="《해피타운과 검은 유혹》 표지" width="1000" height="1413" loading="lazy">
+          <div class="story-body">
+            <p class="card-label">동화책</p>
+            <h3>해피타운과 검은 유혹</h3>
+            <p class="story-syn">검연과 악지가 행복한 마을 해피타운을 유혹하기 시작해요. 시크릿 85레벨 히어로 로버가 가족과 친구들과 함께 마음을 지켜요.</p>
+            <p class="story-meta">1화부터 8화까지 완결</p>
+          </div>
+        </article>
 
-        <div class="piece-tabs" role="tablist" aria-label="네잎클로버 네 조각 고르기">
-          <button class="piece-tab is-on" type="button" role="tab" aria-selected="true" data-key="hope" style="--c:#3FA968;--tint:#E3F4E6">
-            <span class="pt-emoji" aria-hidden="true">🌱</span>
-            <b>희망</b>
-            <small>내일을 믿는 힘</small>
-          </button>
-          <button class="piece-tab" type="button" role="tab" aria-selected="false" data-key="trust" style="--c:#3F97DC;--tint:#E2F0FB">
-            <span class="pt-emoji" aria-hidden="true">🤝</span>
-            <b>믿음</b>
-            <small>서로를 잇는 방패</small>
-          </button>
-          <button class="piece-tab" type="button" role="tab" aria-selected="false" data-key="love" style="--c:#EC5F8D;--tint:#FFE7EF">
-            <span class="pt-emoji" aria-hidden="true">💗</span>
-            <b>사랑</b>
-            <small>마음을 잇는 실</small>
-          </button>
-          <button class="piece-tab" type="button" role="tab" aria-selected="false" data-key="luck" style="--c:#D99B00;--tint:#FFF4D2">
-            <span class="pt-emoji" aria-hidden="true">🍀</span>
-            <b>행운</b>
-            <small>함께 찾는 선물</small>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 02 · 캐릭터 ============ -->
-  <section class="section characters" id="characters" aria-labelledby="charactersTitle">
-    <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">02 · 캐릭터</p>
-        <h2 class="sec-title" id="charactersTitle">해피타운을 채운 35개의 얼굴</h2>
-        <p class="sec-sub">동물즈 4 · 성·가족 5 · 해피타운 친구 6 · 악당 5 · 도감 친구 8 · 이름 확인 중 7 — <b>35명 모두 《오니클로버 캐릭터 도감》 화풍으로 통일</b>했어요.</p>
-      </header>
-
-      <div class="char-callout" data-reveal>
-        <b>🍀 캐릭터 얼굴은 이제 도감 화풍으로 통일!</b>
-        <p><strong>정본 도감</strong>은 <strong>오니클로버 캐릭터 도감</strong>의 정본 일러스트 그대로예요. <strong>도감 리드로잉</strong>은 원작 손그림 이름표(세미 · 노미 · 요정 · 로버 팬)를 도감 화풍으로 새로 그린 그림, <strong>시안</strong>은 정본 그림이 나오기 전까지 설정만 담은 카드예요. 카드를 누르면 크게 볼 수 있어요.</p>
-      </div>
-
-      <div id="char-root" data-reveal></div>
-
-      <div class="art-block" data-reveal>
-        <h3 class="sub-title">🖍️ 원작 손그림 한 스푼</h3>
-        <p class="art-sub">오니클로버는 손그림에서 시작했어요. 카드를 누르면 크게 볼 수 있어요.</p>
-        <div class="art-scroll">
-          <button class="art-item" type="button" data-lightbox data-full="assets/art_animalz_selfie.webp" data-caption="동물즈 4인 셀카 — 실멍 · 냥고 · 늑이 · 로버">
-            <img src="assets/art_animalz_selfie.webp" alt="동물즈 4인 셀카 손그림" loading="lazy">
-          </button>
-          <button class="art-item" type="button" data-lightbox data-full="assets/art_nametags.webp" data-caption="이름표 원화 — 마녀(미나) · 노미 · 로버 팬까지">
-            <img src="assets/art_nametags.webp" alt="공식 이름표가 적힌 단체 원화" loading="lazy">
-          </button>
-          <button class="art-item" type="button" data-lightbox data-full="assets/art_all_cast.webp" data-caption="전 캐릭터 대집합 단체 원화">
-            <img src="assets/art_all_cast.webp" alt="전 캐릭터 대집합 단체 원화" loading="lazy">
-          </button>
-          <button class="art-item" type="button" data-lightbox data-full="assets/art_silmeong_garden.webp" data-caption="실멍이의 꽃밭">
-            <img src="assets/art_silmeong_garden.webp" alt="실멍이의 꽃밭 손그림" loading="lazy">
-          </button>
-          <button class="art-item" type="button" data-lightbox data-full="assets/art_happytown_friends.webp" data-caption="해피타운 친구들과 눈사람">
-            <img src="assets/art_happytown_friends.webp" alt="해피타운 친구들과 눈사람 손그림" loading="lazy">
-          </button>
-          <button class="art-item" type="button" data-lightbox data-full="assets/art_animalz_reverse.webp" data-caption="반전 버전 동물즈 3인 — Hacker 늑이 · 꽃 눈 실멍 · 하트 눈 냥고">
-            <img src="assets/art_animalz_reverse.webp" alt="반전 버전 동물즈 3인 손그림" loading="lazy">
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 03 · 스토리 & 동화책 ============ -->
-  <section class="section story" id="story" aria-labelledby="storyTitle">
-    <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">03 · 스토리</p>
-        <h2 class="sec-title" id="storyTitle">《해피타운과 검은 유혹》</h2>
-        <p class="sec-sub">행복한 마을 해피타운에 검연과 악지가 나타나 사람들을 나쁜 쪽으로 유혹하기 시작했어요. 시크릿 85레벨 히어로 로버는 가족과 친구들과 함께 해피타운의 행복을 지켜 나가요.</p>
-      </header>
-
-      <div class="story-intro" data-reveal>
-        <figure class="story-poster" data-lightbox role="button" tabindex="0" data-full="assets/poster.webp" data-caption="《해피타운과 검은 유혹》 시즌 1 표지 포스터" aria-label="표지 포스터 크게 보기">
-          <img src="assets/poster.webp" alt="《해피타운과 검은 유혹》 시즌 1 표지 포스터" width="1000" height="1413" loading="lazy">
-          <figcaption>시즌 1 표지 포스터</figcaption>
-        </figure>
-
-        <div class="story-copy">
-          <h3 class="sub-title">시놉시스</h3>
-          <p>행복한 마을 해피타운에 <b>검연</b>과 <b>악지</b>가 나타나 사람들을 나쁜 쪽으로 유혹하기 시작해요.</p>
-          <p>시크릿 85레벨 히어로 <b>로버</b>는 네잎클로버 지팡이로 상대의 마음을 읽고, 희망·믿음·사랑·행운 중 필요한 조각을 골라 마법을 사용해요.</p>
-          <p>사연이 있는 악당은 마음을 되찾고, 순수한 악은 빛 속에서 사라져요. 로버는 가족과 친구들과 함께 해피타운의 행복을 지켜 나가요.</p>
-          <ul class="chips big">
-            <li>시크릿 85레벨</li>
-            <li>네잎클로버 지팡이 4조각</li>
-            <li>1~8화 완결</li>
+        <article class="card music-card reveal">
+          <p class="card-label">노래</p>
+          <h3>오니클로버의 노래</h3>
+          <ul class="tracks">
+            <li class="track" data-src="audio/logo_anime_opening.mp3">
+              <audio preload="none" src="audio/logo_anime_opening.mp3"></audio>
+              <button class="track-play" type="button" aria-label="네잎의 빛 재생">
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+              </button>
+              <div class="track-body">
+                <div class="track-top"><span class="track-title">네잎의 빛</span><span class="track-time">0:36</span></div>
+                <div class="track-meta">오프닝 로고송</div>
+                <div class="track-bar" aria-hidden="true"><span class="track-fill"></span></div>
+              </div>
+            </li>
+            <li class="track" data-src="audio/jpop_op_v5.mp3">
+              <audio preload="none" src="audio/jpop_op_v5.mp3"></audio>
+              <button class="track-play" type="button" aria-label="질주! 네잎클로버 재생">
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+              </button>
+              <div class="track-body">
+                <div class="track-top"><span class="track-title">질주! 네잎클로버</span><span class="track-time">3:12</span></div>
+                <div class="track-meta">주제곡</div>
+                <div class="track-bar" aria-hidden="true"><span class="track-fill"></span></div>
+              </div>
+            </li>
+            <li class="track" data-src="audio/tower_full.mp3">
+              <audio preload="none" src="audio/tower_full.mp3"></audio>
+              <button class="track-play" type="button" aria-label="점프! 점프! 클로버 타워 재생">
+                <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>
+              </button>
+              <div class="track-body">
+                <div class="track-top"><span class="track-title">점프! 점프! 클로버 타워</span><span class="track-time">3:10</span></div>
+                <div class="track-meta">주제곡</div>
+                <div class="track-bar" aria-hidden="true"><span class="track-fill"></span></div>
+              </div>
+            </li>
           </ul>
-          <div class="story-sheets">
-            <button class="mini-shot" type="button" data-lightbox data-full="assets/rover_sheet.webp" data-caption="로버 캐릭터 시트 — 원작 손그림 정본 (앞·뒤·웃는 얼굴·교복·장식구·클로버 지팡이)">
-              <img src="assets/rover_sheet.webp" alt="로버 캐릭터 시트 손그림 정본 — 정면, 뒷모습, 웃는 얼굴, 교복, 클로버 지팡이, 색 팔레트" width="1280" height="720" loading="lazy">
-              <span>로버 캐릭터 시트</span>
-            </button>
-            <button class="mini-shot" type="button" data-lightbox data-full="assets/rover_portrait.webp" data-caption="손 흔드는 로버 — 원작 손그림 정본">
-              <img src="assets/rover_portrait.webp" alt="손을 흔드는 로버 손그림 정본" width="900" height="506" loading="lazy">
-              <span>손그림 로버</span>
-            </button>
+        </article>
+      </div>
+
+      <div class="eps reveal">
+        <div class="eps-head">
+          <h3>1화부터 8화까지</h3>
+          <div class="eps-nav">
+            <button class="round-btn" id="epPrev" type="button" aria-label="이전 화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5 1.6-1.6L11.2 12l4.9-4.9z"/></svg></button>
+            <button class="round-btn" id="epNext" type="button" aria-label="다음 화"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></button>
           </div>
         </div>
-      </div>
-
-      <div class="ep-head" data-reveal>
-        <h3 class="sub-title">1~8화 미리보기 갤러리 <span class="badge">완결</span></h3>
-        <p class="art-sub">카드를 누르면 크게 볼 수 있어요. 크게 본 상태에서 ← → 키로 넘길 수도 있어요.</p>
-      </div>
-
-      <div class="ep-grid">
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep01.webp" data-caption="1화 · 해피타운의 아침" data-reveal>
-          <span class="ep-badge">1화</span>
-          <img src="assets/story_ep01.webp" alt="1화 해피타운의 아침" width="900" height="1272" loading="lazy">
-          <span class="ep-title">해피타운의 아침</span>
-        </button>
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep01_alt.webp" data-caption="1화 시안 · 행복한 마을, 해피타운" data-reveal>
-          <span class="ep-badge alt">1화 시안</span>
-          <img src="assets/story_ep01_alt.webp" alt="1화 시안 행복한 마을, 해피타운" width="900" height="1272" loading="lazy">
-          <span class="ep-title">행복한 마을, 해피타운</span>
-        </button>
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep02.webp" data-caption="2화 · 검연의 속삭임" data-reveal>
-          <span class="ep-badge">2화</span>
-          <img src="assets/story_ep02.webp" alt="2화 검연의 속삭임" width="900" height="1272" loading="lazy">
-          <span class="ep-title">검연의 속삭임</span>
-        </button>
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep03.webp" data-caption="3화 · 로버의 선택" data-reveal>
-          <span class="ep-badge">3화</span>
-          <img src="assets/story_ep03.webp" alt="3화 로버의 선택" width="900" height="1272" loading="lazy">
-          <span class="ep-title">로버의 선택</span>
-        </button>
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep04.webp" data-caption="4화 · 함께 싸우는 가족" data-reveal>
-          <span class="ep-badge">4화</span>
-          <img src="assets/story_ep04.webp" alt="4화 함께 싸우는 가족" width="900" height="1272" loading="lazy">
-          <span class="ep-title">함께 싸우는 가족</span>
-        </button>
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep05.webp" data-caption="5화 · 대마왕의 비밀" data-reveal>
-          <span class="ep-badge">5화</span>
-          <img src="assets/story_ep05.webp" alt="5화 대마왕의 비밀" width="900" height="1272" loading="lazy">
-          <span class="ep-title">대마왕의 비밀</span>
-        </button>
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep06.webp" data-caption="6화 · 흔들리는 해피타운" data-reveal>
-          <span class="ep-badge">6화</span>
-          <img src="assets/story_ep06.webp" alt="6화 흔들리는 해피타운" width="900" height="1272" loading="lazy">
-          <span class="ep-title">흔들리는 해피타운</span>
-        </button>
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep07.webp" data-caption="7화 · 네 마음에 필요한 한 조각" data-reveal>
-          <span class="ep-badge">7화</span>
-          <img src="assets/story_ep07.webp" alt="7화 네 마음에 필요한 한 조각" width="900" height="1272" loading="lazy">
-          <span class="ep-title">네 마음에 필요한 한 조각</span>
-        </button>
-        <button class="ep-card" type="button" data-lightbox data-full="assets/story_ep08.webp" data-caption="8화 · 다시 웃는 해피타운" data-reveal>
-          <span class="ep-badge">8화</span>
-          <img src="assets/story_ep08.webp" alt="8화 다시 웃는 해피타운" width="900" height="1272" loading="lazy">
-          <span class="ep-title">다시 웃는 해피타운</span>
-        </button>
+        <ol class="ep-track" id="epTrack">
+          <li class="ep"><img src="assets/story_ep01.webp" alt="1화 해피타운의 아침" loading="lazy"><span class="ep-no">1화</span><span class="ep-title">해피타운의 아침</span></li>
+          <li class="ep"><img src="assets/story_ep02.webp" alt="2화 검연의 속삭임" loading="lazy"><span class="ep-no">2화</span><span class="ep-title">검연의 속삭임</span></li>
+          <li class="ep"><img src="assets/story_ep03.webp" alt="3화 로버의 선택" loading="lazy"><span class="ep-no">3화</span><span class="ep-title">로버의 선택</span></li>
+          <li class="ep"><img src="assets/story_ep04.webp" alt="4화 함께 싸우는 가족" loading="lazy"><span class="ep-no">4화</span><span class="ep-title">함께 싸우는 가족</span></li>
+          <li class="ep"><img src="assets/story_ep05.webp" alt="5화 대마왕의 비밀" loading="lazy"><span class="ep-no">5화</span><span class="ep-title">대마왕의 비밀</span></li>
+          <li class="ep"><img src="assets/story_ep06.webp" alt="6화 흔들리는 해피타운" loading="lazy"><span class="ep-no">6화</span><span class="ep-title">흔들리는 해피타운</span></li>
+          <li class="ep"><img src="assets/story_ep07.webp" alt="7화 네 마음에 필요한 한 조각" loading="lazy"><span class="ep-no">7화</span><span class="ep-title">네 마음에 필요한 한 조각</span></li>
+          <li class="ep"><img src="assets/story_ep08.webp" alt="8화 다시 웃는 해피타운" loading="lazy"><span class="ep-no">8화</span><span class="ep-title">다시 웃는 해피타운</span></li>
+        </ol>
       </div>
     </div>
   </section>
 
-
-  <!-- ============ 04 · 로고송 & 주제곡 · 뮤직비디오 ============ -->
-  <section class="section music" id="music" aria-labelledby="musicTitle">
+  <!-- ============ 04 로블록스 ============ -->
+  <section class="section section-white" id="roblox" aria-labelledby="robloxTitle">
     <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">04 · 음악</p>
-        <h2 class="sec-title" id="musicTitle">오니클로버의 노래,<br>직접 들어 봐요</h2>
-        <p class="sec-sub">공식 오프닝 로고송 1곡과 주제곡 2곡 — <b>▶ 재생 버튼</b>을 누르면 이 자리에서 바로 들려요. 가사도 펼쳐서 따라 불러 봐요!</p>
+      <header class="sec-head reveal">
+        <p class="eyebrow">로블록스</p>
+        <h2 id="robloxTitle">해피타운을 직접 뛰어놀 수 있어요</h2>
+        <p class="sec-sub">8종의 월드를 로블록스에서 만들었어요. 지금은 비공개 테스트 중이에요.</p>
       </header>
 
-      <div class="song-grid">
-        <article class="song-card" data-reveal>
-          <div class="song-head">
-            <span class="song-ico" aria-hidden="true">🍀</span>
-            <div class="song-titles">
-              <span class="song-kind">공식 오프닝 로고송</span>
-              <h3>네잎의 빛</h3>
-              <p class="song-meta">한국 소녀만화 애니 오프닝 · 라이브 록 밴드 · 176 BPM · 0:36</p>
-            </div>
-          </div>
-          <audio class="song-audio" controls preload="metadata" src="audio/logo_anime_opening.mp3">이 브라우저는 오디오 재생을 지원하지 않아요.</audio>
-          <p class="song-hook">“오니클로버! 네잎의 빛! 반짝이는 꿈을 쫓아가!”</p>
-          <p class="song-desc">채널 인트로와 영상 시작에 쓰는 36초짜리 오프닝 로고송! 밝고 힘찬 10대 여성 보컬의 라이브 록 밴드 사운드예요.</p>
-        </article>
+      <div class="games" id="games">
+        <a class="game reveal" href="https://www.roblox.com/games/113253942852628" target="_blank" rel="noopener noreferrer">
+          <span class="game-art"><img src="assets/rb_clover_tower.webp" alt="클로버 타워" loading="lazy" width="1200" height="675"></span>
+          <span class="game-body">
+            <span class="game-cat">점프맵</span>
+            <span class="game-name">클로버 타워</span>
+            <span class="game-desc">하늘 위 크라운 클로버 왕국을 점프로 올라가요.</span>
+            <span class="game-go">로블록스에서 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></span>
+          </span>
+        </a>
+        <a class="game reveal" href="https://www.roblox.com/games/107335272565285" target="_blank" rel="noopener noreferrer">
+          <span class="game-art"><img src="assets/rb_ward8.webp" alt="8번 병동" loading="lazy" width="1200" height="675"></span>
+          <span class="game-body">
+            <span class="game-cat">이상현상 추리</span>
+            <span class="game-name">8번 병동</span>
+            <span class="game-desc">병동에 숨은 이상현상을 찾아 8연속 정답에 도전해요.</span>
+            <span class="game-go">로블록스에서 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></span>
+          </span>
+        </a>
+        <a class="game reveal" href="https://www.roblox.com/games/138176818503282" target="_blank" rel="noopener noreferrer">
+          <span class="game-art"><img src="assets/rb_battle_tower.webp" alt="대결타워 PvP" loading="lazy" width="1200" height="675"></span>
+          <span class="game-body">
+            <span class="game-cat">스피드런</span>
+            <span class="game-name">대결타워 PvP</span>
+            <span class="game-desc">동물즈와 악마즈로 나뉘어 타워를 먼저 정복해요.</span>
+            <span class="game-go">로블록스에서 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></span>
+          </span>
+        </a>
+        <a class="game reveal" href="https://www.roblox.com/games/75876928739755" target="_blank" rel="noopener noreferrer">
+          <span class="game-art game-art-emoji art-lift"><span aria-hidden="true">🛗</span></span>
+          <span class="game-body">
+            <span class="game-cat">이상현상 추리</span>
+            <span class="game-name">해피타운 8층 엘리베이터</span>
+            <span class="game-desc">1층에서 8층까지, 이상한 흔적을 찾아내요.</span>
+            <span class="game-go">로블록스에서 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></span>
+          </span>
+        </a>
 
-        <article class="song-card" data-reveal>
-          <div class="song-head">
-            <span class="song-ico" aria-hidden="true">🎸</span>
-            <div class="song-titles">
-              <span class="song-kind">주제곡 #1 · J-POP 모던 애니 OP</span>
-              <h3>질주! 네잎클로버</h3>
-              <p class="song-meta">풀버전 3:12 (192초) · 156 BPM · 밴드 신스팝 · 가사 57줄</p>
-            </div>
-          </div>
-          <audio class="song-audio" controls preload="metadata" src="audio/jpop_op_v5.mp3">이 브라우저는 오디오 재생을 지원하지 않아요.</audio>
-          <p class="song-hook">“오니클로버! Lucky Clover! 네잎클로버 빛나는 곳으로”</p>
-          <p class="song-desc">반짝이는 피아노 아르페지오 + 달리는 일렉기타 리프 + 펀치감 있는 라이브 드럼! 맑고 청량한 여성 보컬, 감성 브리지 뒤에는 반 키 업 파이널 코러스가 기다려요.</p>
-          <details class="lyr">
-              <summary>가사 보기 (57줄)</summary>
-              <div class="lyr-body"><span class="lyr-sec">Intro</span><span class="lyr-line">(Let's go!)</span><span class="lyr-line">(Oh-oh-oh, 오니클로버!)</span><span class="lyr-line">빛나는 내일로 달려가! (Lucky Clover!)</span><span class="lyr-sec">Verse 1</span><span class="lyr-line">바람을 가르고 달려온 아침</span><span class="lyr-line">하늘엔 새하얀 구름이 반짝</span><span class="lyr-line">가방 속엔 작은 네잎클로버</span><span class="lyr-line">어제의 걱정은 다 버리고 출발!</span><span class="lyr-line">로버가 양갈래 휘날리며 웃어</span><span class="lyr-line">냥고의 고양이 귀 쫑긋쫑긋</span><span class="lyr-sec">Pre-Chorus</span><span class="lyr-line">뒤돌아보지 않아, 멈추지 않아</span><span class="lyr-line">가슴이 소리쳐, 지금이야!</span><span class="lyr-line">한 걸음 더, 또 한 걸음 더</span><span class="lyr-line">운명을 넘어서 달려가!</span><span class="lyr-sec">Chorus</span><span class="lyr-line">오니클로버! Lucky Clover!</span><span class="lyr-line">네잎클로버 빛나는 곳으로</span><span class="lyr-line">날개를 펼쳐 하늘을 가르고</span><span class="lyr-line">우리의 이야기는 지금부터!</span><span class="lyr-line">오니클로버! Lucky Clover!</span><span class="lyr-line">동물즈와 악마즈 다 함께</span><span class="lyr-line">라라라라! 라라라! 더 높이</span><span class="lyr-line">오니클로버! 끝나지 않을 여행!</span><span class="lyr-sec">Verse 2</span><span class="lyr-line">늑이는 시크한 척 "별거 아니야"</span><span class="lyr-line">하면서도 살짝 웃음을 보여</span><span class="lyr-line">실멍이는 졸려 눈이 감겨도</span><span class="lyr-line">장난 30%로 콕콕콕</span><span class="lyr-line">악마즈도 오늘만은 손을 잡고</span><span class="lyr-line">사이다 악마는 역안 번쩍!</span><span class="lyr-sec">Pre-Chorus</span><span class="lyr-line">두려워하지 마, 떨리지도 마</span><span class="lyr-line">심장이 외쳐, 바로 지금!</span><span class="lyr-line">한 걸음 더, 또 한 걸음 더</span><span class="lyr-line">바람보다 빠르게 달려가!</span><span class="lyr-sec">Chorus</span><span class="lyr-line">오니클로버! Lucky Clover!</span><span class="lyr-line">네잎클로버 빛나는 곳으로</span><span class="lyr-line">날개를 펼쳐 하늘을 가르고</span><span class="lyr-line">우리의 이야기는 지금부터!</span><span class="lyr-line">오니클로버! Lucky Clover!</span><span class="lyr-line">동물즈와 악마즈 다 함께</span><span class="lyr-line">라라라라! 라라라! 더 높이</span><span class="lyr-line">오니클로버! 끝나지 않을 여행!</span><span class="lyr-sec">Bridge</span><span class="lyr-line">7월 7일! 럭키데이 77!</span><span class="lyr-line">해피타운에 행운이 쏟아져</span><span class="lyr-line">냥고! (냥!) 슈퍼 점프!</span><span class="lyr-line">늑이! (흥!) 시크 점프!</span><span class="lyr-line">실멍! (하암~) 필살 점프!</span><span class="lyr-line">로버! (Let's go!) 네잎클로버!</span><span class="lyr-line">하나, 둘, 셋! 밤하늘 넘어!</span><span class="lyr-sec">Final Chorus</span><span class="lyr-line">오니클로버! Lucky Clover!</span><span class="lyr-line">네잎클로버 빛나는 곳으로</span><span class="lyr-line">날개를 펼쳐 하늘을 가르고</span><span class="lyr-line">우리의 이야기는 지금부터!</span><span class="lyr-line">오니클로버! Lucky Clover!</span><span class="lyr-line">동물즈와 악마즈 다 함께</span><span class="lyr-line">라라라라! 라라라! 더 높이</span><span class="lyr-line">오니클로버! 끝나지 않을 여행!</span><span class="lyr-sec">Outro</span><span class="lyr-line">오니클로버! (Lucky Clover!)</span><span class="lyr-line">오니클로버! (네잎클로버!)</span><span class="lyr-line">해피타운에 행운이 쏟아져!</span></div>
-            </details>
-        </article>
-
-        <article class="song-card" data-reveal>
-          <div class="song-head">
-            <span class="song-ico" aria-hidden="true">🏗️</span>
-            <div class="song-titles">
-              <span class="song-kind">주제곡 #2 · K-POP 댄스 팝 록</span>
-              <h3>점프! 점프! 클로버 타워</h3>
-              <p class="song-meta">풀버전 3:10 (190초) · 152 BPM · 아케이드 타워 챌린지 · 가사 55줄</p>
-            </div>
-          </div>
-          <audio class="song-audio" controls preload="metadata" src="audio/tower_full.mp3">이 브라우저는 오디오 재생을 지원하지 않아요.</audio>
-          <p class="song-hook">“점프! 점프! 클로버 타워! 구십구 층 위에서 만나!”</p>
-          <p class="song-desc">클로버 타워를 오르는 동물즈 4인방 이야기! 재치 있는 훅과 신나는 댄스 팝 록으로 로버·냥고·늑이·실멍이 모두 등장해요.</p>
-          <details class="lyr">
-              <summary>가사 보기 (55줄)</summary>
-              <div class="lyr-body"><span class="lyr-sec">Intro</span><span class="lyr-line">(띠링!) 클로버 타워 접속!</span><span class="lyr-line">(보잉!) 레디? 고!</span><span class="lyr-sec">Verse 1</span><span class="lyr-line">오늘도 접속! 클로버 타워!</span><span class="lyr-line">일 층부터 백 층까지 도전!</span><span class="lyr-line">냥고는 스피드런, 슈슈슉!</span><span class="lyr-line">"냥!" 하고 두 칸씩 폴짝!</span><span class="lyr-line">늑이는 추리책 펼쳐 들고</span><span class="lyr-line">함정 위치를 미리 척척!</span><span class="lyr-line">실멍이는 점프 직전에</span><span class="lyr-line">하아암~ 하품 한 번 크게!</span><span class="lyr-sec">Pre-Chorus</span><span class="lyr-line">아, 떨어질 뻔! 아슬아슬!</span><span class="lyr-line">한 칸만 더! 한 칸만 더!</span><span class="lyr-line">네잎클로버 행운 발동!</span><span class="lyr-line">빛나라! 반짝!</span><span class="lyr-sec">Chorus</span><span class="lyr-line">점프! 점프! 클로버 타워!</span><span class="lyr-line">(점프! 점프!) 한 칸만 더!</span><span class="lyr-line">점프! 점프! 클로버 타워!</span><span class="lyr-line">구십구 층 위에서 만나!</span><span class="lyr-line">로버가 흔드는 클로버 깃발</span><span class="lyr-line">떨어져도 우리 다시 출발!</span><span class="lyr-sec">Verse 2</span><span class="lyr-line">구십구 층 문턱에서 쿵!</span><span class="lyr-line">발이 미끄러져 떨어졌어!</span><span class="lyr-line">"누가 이 타워를 깼다는 거야?"</span><span class="lyr-line">"나야? 너야?" 깔깔깔 웃음 폭발!</span><span class="lyr-line">실멍아 점프할 때 하품 금지!</span><span class="lyr-line">"하아암... 미안, 또 했다!"</span><span class="lyr-line">늑이는 못 본 척 시크하게</span><span class="lyr-line">"별거 아니잖아" 하고 살짝 웃음</span><span class="lyr-sec">Pre-Chorus</span><span class="lyr-line">다시 접속! 아슬아슬!</span><span class="lyr-line">한 칸만 더! 한 칸만 더!</span><span class="lyr-line">네잎클로버 행운 발동!</span><span class="lyr-line">빛나라! 반짝!</span><span class="lyr-sec">Chorus</span><span class="lyr-line">점프! 점프! 클로버 타워!</span><span class="lyr-line">(점프! 점프!) 한 칸만 더!</span><span class="lyr-line">점프! 점프! 클로버 타워!</span><span class="lyr-line">구십구 층 위에서 만나!</span><span class="lyr-line">로버가 흔드는 클로버 깃발</span><span class="lyr-line">떨어져도 우리 다시 출발!</span><span class="lyr-sec">Bridge</span><span class="lyr-line">냥고! (냥!) 슈퍼 점프!</span><span class="lyr-line">늑이! (흥!) 살짝 점프!</span><span class="lyr-line">실멍! (하암!) 졸면서도 필살 점프!</span><span class="lyr-line">로버! (출발!) 깃발 하나로</span><span class="lyr-line">꼭대기에서 다 같이 웃자!</span><span class="lyr-line">하나, 둘, 셋! 점프!</span><span class="lyr-sec">Chorus</span><span class="lyr-line">점프! 점프! 클로버 타워!</span><span class="lyr-line">(점프! 점프!) 한 칸만 더!</span><span class="lyr-line">점프! 점프! 클로버 타워!</span><span class="lyr-line">구십구 층 위에서 만나!</span><span class="lyr-line">로버가 흔드는 클로버 깃발</span><span class="lyr-line">떨어져도 우리 다시 출발!</span><span class="lyr-line">(다시 한 번!)</span><span class="lyr-line">점프! 점프! 클로버 타워!</span><span class="lyr-line">구십구 층 위에서 만나!</span><span class="lyr-sec">Outro</span><span class="lyr-line">(띠링!) 클리어!</span><span class="lyr-line">오니클로버, 최고!</span></div>
-            </details>
-        </article>
+        <a class="game game-extra reveal" href="https://www.roblox.com/games/140327348503653" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="game-art"><img src="assets/rb_asmr_tower.webp" alt="ASMR 타워" loading="lazy" width="1200" height="675"></span>
+          <span class="game-body">
+            <span class="game-cat">힐링</span>
+            <span class="game-name">ASMR 타워</span>
+            <span class="game-desc">키캡, 과자, 뽁뽁이 소리를 들으며 6개 층을 올라요.</span>
+            <span class="game-go">로블록스에서 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></span>
+          </span>
+        </a>
+        <a class="game game-extra reveal" href="https://www.roblox.com/games/76312025265025" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="game-art"><img src="assets/rb_6world_tower.webp" alt="6월드 타워" loading="lazy" width="1200" height="675"></span>
+          <span class="game-body">
+            <span class="game-cat">점프맵</span>
+            <span class="game-name">6월드 타워</span>
+            <span class="game-desc">6가지 테마 월드를 넘나드는 점프 대모험.</span>
+            <span class="game-go">로블록스에서 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></span>
+          </span>
+        </a>
+        <a class="game game-extra reveal" href="https://www.roblox.com/games/137562848494977" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="game-art"><img src="assets/rb_rover_tower.webp" alt="로버는 못 깨는 타워" loading="lazy" width="1200" height="675"></span>
+          <span class="game-body">
+            <span class="game-cat">트롤 점프맵</span>
+            <span class="game-name">로버는 못 깨는 타워</span>
+            <span class="game-desc">58.7m 수직 타워, 가짜 결승선을 뚫고 옥상까지!</span>
+            <span class="game-go">로블록스에서 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></span>
+          </span>
+        </a>
+        <a class="game game-extra reveal" href="https://www.roblox.com/games/77366831380016" target="_blank" rel="noopener noreferrer" hidden>
+          <span class="game-art game-art-emoji art-night"><span aria-hidden="true">🌙</span></span>
+          <span class="game-body">
+            <span class="game-cat">생존</span>
+            <span class="game-name">99 나이트 30일 생존</span>
+            <span class="game-desc">하루 10분, 30일 생존에 도전해요.</span>
+            <span class="game-go">로블록스에서 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5-1.6-1.6L12.8 12 7.9 7.1z"/></svg></span>
+          </span>
+        </a>
       </div>
 
-      <div class="mv-block" id="mv">
-        <div class="mv-card" data-reveal>
-          <div class="mv-frame">
-            <video controls playsinline preload="metadata" poster="assets/mv_poster.webp" width="960" height="540" aria-label="질주! 네잎클로버 리릭 뮤직비디오 v6 정본 풀배경 65컷 하이라이트">
-              <source src="assets/mv_highlight.mp4" type="video/mp4">
-              이 브라우저는 동영상 재생을 지원하지 않아요. <a href="assets/mv_highlight.mp4">영상 파일 내려받기</a>
-            </video>
-          </div>
-          <p class="mv-note">🎬 질주! 네잎클로버 — 리릭 뮤직비디오 v6 정본 풀배경 하이라이트 (0:43~1:14 · 31초 · 소리 있음)</p>
-        </div>
-        <div class="mv-copy" data-reveal>
-          <h3 class="mv-title">🎬 질주! 네잎클로버 — 공식 리릭 뮤직비디오 v6 정본 풀배경</h3>
-          <p class="mv-meta">원곡 3:12 · 16:9 (1920×1080) 중 후렴 1 하이라이트 0:43~1:14 · 31초 · 960×540 MP4 · v6 정본 풀배경 65컷</p>
-          <p class="mv-desc">정본 도감 캐릭터 그대로 풀배경 일러스트 16장면을 새로 그린 v6 리릭 MV예요. 로버·냥고·늑이·실멍·악마즈가 모두 나오고, 65컷이 리듬에 맞춰 계속 바뀌며 가사가 흘러요!</p>
-          <ul class="mv-facts">
-            <li><b>곡</b> 질주! 네잎클로버 (주제곡 #1 · 3:12)</li>
-            <li><b>풀버전 마스터</b> 1920×1080 · 3:12 · 30fps · 65컷 · 118MB 별도 보관</li>
-            <li><b>이 페이지 영상</b> 960×540 · 후렴 31초 · 2.65MB</li>
-          </ul>
-          <button class="goods-shot mv-sheet" type="button" data-lightbox data-full="assets/mv_sheet.webp" data-caption="질주! 네잎클로버 MV v6 정본 풀배경 65컷 컨택트 시트 — 원곡 3:12 풀버전 장면">
-            <img src="assets/mv_sheet.webp" alt="질주! 네잎클로버 뮤직비디오 v6 정본 풀배경 65컷 컨택트 시트" width="1280" height="1481" loading="lazy">
-            <span>🖼️ MV 65컷 컨택트 시트 · 눌러서 크게 보기</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 05 · 유튜브 채널 분석 ============ -->
-  <section class="section analytics" id="analytics" aria-labelledby="analyticsTitle">
-    <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">05 · 채널 분석</p>
-        <h2 class="sec-title" id="analyticsTitle">📊 오니클로버 유튜브 채널 분석</h2>
-        <p class="sec-sub">오니클로버 유튜브(@oniclover) · 2026.12.27 캡처 기준 — 숫자는 그날 화면에서 확인한 값이에요.</p>
-      </header>
-
-      <div class="stat-grid" data-reveal>
-        <div class="stat"><span>구독자</span><b>1.33만</b></div>
-        <div class="stat"><span>영상</span><b>103개</b></div>
-        <div class="stat"><span>최고 조회수</span><b>16만</b></div>
-        <div class="stat"><span>인기 영상 1위</span><b>장례희망</b></div>
-      </div>
-
-      <div class="analytics-duo">
-        <div class="chart-card" data-reveal>
-          <h3 class="chart-title">🏆 조회수 TOP 6</h3>
-          <div class="bars" role="list" aria-label="조회수 상위 6개 영상">
-            <div class="bar-row" role="listitem"><span class="bar-name">장례희망</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:100%"></span></span><b class="bar-val">16만</b></div>
-            <div class="bar-row" role="listitem"><span class="bar-name">DAY6 HAPPY</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:81.3%"></span></span><b class="bar-val">13만</b></div>
-            <div class="bar-row" role="listitem"><span class="bar-name">후라이의 꿈</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:68.8%"></span></span><b class="bar-val">11만</b></div>
-            <div class="bar-row" role="listitem"><span class="bar-name">Love Lee</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:46.9%"></span></span><b class="bar-val">7.5만</b></div>
-            <div class="bar-row" role="listitem"><span class="bar-name">SUPADOPA</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:46.9%"></span></span><b class="bar-val">7.5만</b></div>
-            <div class="bar-row" role="listitem"><span class="bar-name">고민중독</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width:33.8%"></span></span><b class="bar-val">5.4만</b></div>
-          </div>
-          <p class="chart-note">막대 길이는 1위(16만)를 100%로 놓고 비교한 값이에요.</p>
-        </div>
-
-        <div class="chart-card" data-reveal>
-          <h3 class="chart-title">🍀 성공 공식 — 노래를 손그림 뮤직비디오로!</h3>
-          <p class="song-desc" style="margin-top:0">오니클로버의 인기 영상은 모두 <b>노래 + 손그림 뮤직비디오(MV)</b>예요. 일반 토크·상황극이 아니라 그림 MV가 메인!</p>
-          <ul class="formula-list">
-            <li><span class="fi" aria-hidden="true">🎬</span><span>한 편의 메인은 손그림풍 <b>그림 MV</b> — 노래에 어울리는 따뜻한 일러스트가 흐르는 뮤직비디오</span></li>
-            <li><span class="fi" aria-hidden="true">✂️</span><span>한 편마다 <b>하이라이트 · 타임랩스 · 원화 비교 쇼츠 3~4개</b>를 파생해서 짧게 자주 만나요</span></li>
-            <li><span class="fi" aria-hidden="true">📈</span><span>채널 목표는 <b>조회수 + 구독자 성장</b>! 오니클로버의 모든 노래는 로고송과 주제곡으로 이어져요</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 06 · 로블록스 8종 월드 ============ -->
-  <section class="section roblox" id="roblox" aria-labelledby="robloxTitle">
-    <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">06 · 로블록스</p>
-        <h2 class="sec-title" id="robloxTitle">직접 걸어 들어가는 해피타운,<br>로블록스 8종 월드</h2>
-        <p class="sec-sub">점프맵부터 이상현상 추리, PvP 스피드런, 힐링 ASMR, 30일 생존까지 — 오니클로버 세계관을 로블록스에서 직접 뛰어놀 수 있어요.</p>
-        <p class="notice">🛠️ 8종 모두 로블록스에 게시를 마쳤고, 지금은 <b>비공개 테스트</b> 중이에요. 공개로 전환되면 아래 링크로 바로 플레이할 수 있어요!</p>
-      </header>
-
-      <div class="rb-grid">
-        <article class="rb-card" data-reveal>
-          <a class="rb-thumb" href="https://www.roblox.com/games/113253942852628" target="_blank" rel="noopener noreferrer" aria-label="클로버 타워 로블록스에서 보기">
-            <img src="assets/rb_clover_tower.webp" alt="오니클로버 클로버 타워 썸네일" width="1200" height="675" loading="lazy">
-            <span class="rb-genre">점프맵 · 오비</span>
-            <span class="rb-ver">PRIVATE · v36</span>
-          </a>
-          <div class="rb-body">
-            <div class="rb-head">
-              <img class="rb-icon" src="assets/rb_clover_tower_icon.webp" alt="" width="256" height="256" loading="lazy">
-              <div><p class="rb-no">월드 01</p><h3>클로버 타워</h3></div>
-            </div>
-            <p class="rb-desc">하늘 위 크라운 클로버 왕국을 점프로 올라가는 파스텔 오비! 레이저·스피너·사라지는 발판까지 <b>함정 28개</b>를 피해 정상의 황금 크라운 클로버를 만나요. 3스테이지 완주 02:01.0 확인!</p>
-            <ul class="chips"><li>함정 28개</li><li>3스테이지</li><li>시프트락</li><li>완주 02:01.0</li></ul>
-            <a class="btn btn-small" href="https://www.roblox.com/games/113253942852628" target="_blank" rel="noopener noreferrer">로블록스에서 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="rb-card" data-reveal>
-          <a class="rb-thumb" href="https://www.roblox.com/games/107335272565285" target="_blank" rel="noopener noreferrer" aria-label="8번 병동 로블록스에서 보기">
-            <img src="assets/rb_ward8.webp" alt="오니클로버 8번 병동 썸네일" width="1200" height="675" loading="lazy">
-            <span class="rb-genre">이상현상 추리</span>
-            <span class="rb-ver">PRIVATE · v10</span>
-          </a>
-          <div class="rb-body">
-            <div class="rb-head">
-              <img class="rb-icon" src="assets/rb_ward8_icon.webp" alt="" width="256" height="256" loading="lazy">
-              <div><p class="rb-no">월드 02</p><h3>8번 병동</h3></div>
-            </div>
-            <p class="rb-desc">병동 0은 항상 정상! 병동 1~7에 숨은 <b>12가지 이상현상</b> 중 하나를 찾아 ‘있으면 뒤로, 없으면 앞으로’. 8번 연속 정답을 맞히면 별빛 원더랜드 정원과 의사 선생님의 퇴원 엔딩이 기다려요.</p>
-            <ul class="chips"><li>이상현상 12종</li><li>8연속 정답</li><li>퇴원 엔딩</li></ul>
-            <a class="btn btn-small" href="https://www.roblox.com/games/107335272565285" target="_blank" rel="noopener noreferrer">로블록스에서 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="rb-card" data-reveal>
-          <a class="rb-thumb" href="https://www.roblox.com/games/138176818503282" target="_blank" rel="noopener noreferrer" aria-label="대결타워 PvP 로블록스에서 보기">
-            <img src="assets/rb_battle_tower.webp" alt="오니클로버 대결타워 PvP 썸네일" width="1200" height="675" loading="lazy">
-            <span class="rb-genre">PvP 스피드런</span>
-            <span class="rb-ver">PRIVATE · v7</span>
-          </a>
-          <div class="rb-body">
-            <div class="rb-head">
-              <img class="rb-icon" src="assets/rb_battle_tower_icon.webp" alt="" width="256" height="256" loading="lazy">
-              <div><p class="rb-no">월드 03</p><h3>대결타워 PvP</h3></div>
-            </div>
-            <p class="rb-desc">동물즈 4인방 vs 악마즈 3인방! 대칭 타워를 먼저 정복하는 스피드런. 혼자여도 반대편 타워를 오르는 <b>AI 라이벌 봇</b>과 ‘나 vs AI 라이벌’ 진행 바로 겨뤄요.</p>
-            <ul class="chips"><li>AI 라이벌</li><li>체크포인트 1~5</li><li>동물즈 4 vs 악마즈 3</li></ul>
-            <a class="btn btn-small" href="https://www.roblox.com/games/138176818503282" target="_blank" rel="noopener noreferrer">로블록스에서 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="rb-card" data-reveal>
-          <a class="rb-art" href="https://www.roblox.com/games/75876928739755" target="_blank" rel="noopener noreferrer" aria-label="해피타운 8층 엘리베이터 로블록스에서 보기">
-            <span class="rb-genre">이상현상 · 가짜 이웃 구별</span>
-            <span class="rb-ver">PRIVATE · v3</span>
-            <span class="rb-emoji" aria-hidden="true">🛗</span>
-            <span class="rb-art-title">해피타운 8층 엘리베이터</span>
-            <span class="rb-art-sub">1F → 8F · 이상현상 13종 · 가짜 이웃 8 vs 정상 이웃 8</span>
-          </a>
-          <div class="rb-body">
-            <div class="rb-head">
-              <span class="rb-icon rb-icon-emoji" aria-hidden="true">🛗</span>
-              <div><p class="rb-no">월드 04</p><h3>해피타운 8층 엘리베이터</h3></div>
-            </div>
-            <p class="rb-desc">8번 병동 직결 후속편! 1층에서 8층까지 올라가며 엘리베이터 안의 <b>이상현상 13종</b>과 <b>가짜 이웃 8종 vs 정상 이웃 8종</b>을 구별해요. 8층에 도착하면 ‘집에 도착했어요!’ 엔딩이 기다려요!</p>
-            <ul class="chips"><li>이상현상 13종</li><li>가짜 이웃 8 vs 정상 8</li><li>1F → 8F</li></ul>
-            <a class="btn btn-small" href="https://www.roblox.com/games/75876928739755" target="_blank" rel="noopener noreferrer">로블록스에서 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="rb-card" data-reveal>
-          <a class="rb-thumb" href="https://www.roblox.com/games/140327348503653" target="_blank" rel="noopener noreferrer" aria-label="ASMR 타워 로블록스에서 보기">
-            <img src="assets/rb_asmr_tower.webp" alt="오니클로버 ASMR 타워 썸네일" width="1200" height="675" loading="lazy">
-            <span class="rb-genre">힐링 · ASMR</span>
-            <span class="rb-ver">PRIVATE · v7</span>
-          </a>
-          <div class="rb-body">
-            <div class="rb-head">
-              <img class="rb-icon" src="assets/rb_asmr_tower_icon.webp" alt="" width="256" height="256" loading="lazy">
-              <div><p class="rb-no">월드 05</p><h3>ASMR 타워</h3></div>
-            </div>
-            <p class="rb-desc">키캡 찰칵, 과자 바사삭, 뽁뽁이 버블, 도레미 피아노 계단까지 — <b>6개 ASMR 층</b>을 오르는 힐링 점프 타워. 실제 녹음 음원 41키가 진짜 소리로 들려요.</p>
-            <ul class="chips"><li>6개 ASMR 층</li><li>리얼 녹음 41키</li><li>소리 테스트</li></ul>
-            <a class="btn btn-small" href="https://www.roblox.com/games/140327348503653" target="_blank" rel="noopener noreferrer">로블록스에서 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="rb-card" data-reveal>
-          <a class="rb-thumb" href="https://www.roblox.com/games/76312025265025" target="_blank" rel="noopener noreferrer" aria-label="6월드 타워 로블록스에서 보기">
-            <img src="assets/rb_6world_tower.webp" alt="오니클로버 6월드 타워 썸네일" width="1200" height="675" loading="lazy">
-            <span class="rb-genre">점프맵 · 오비 모험</span>
-            <span class="rb-ver">PRIVATE · v4</span>
-          </a>
-          <div class="rb-body">
-            <div class="rb-head">
-              <img class="rb-icon" src="assets/rb_6world_tower_icon.webp" alt="" width="256" height="256" loading="lazy">
-              <div><p class="rb-no">월드 06</p><h3>6월드 타워</h3></div>
-            </div>
-            <p class="rb-desc">클로버 워밍업부터 불꽃 시티, 얼음 행성, 멜티 캔디, 별빛 코스믹 심연, 반전 평행세계까지 <b>6개 테마 월드</b> 점프 대모험! 숨은 황금 네잎클로버 6개도 찾아보세요.</p>
-            <ul class="chips"><li>6개 테마 월드</li><li>얼음판 72개</li><li>숨은 클로버 6</li></ul>
-            <a class="btn btn-small" href="https://www.roblox.com/games/76312025265025" target="_blank" rel="noopener noreferrer">로블록스에서 보기 <span aria-hidden="true">→</span></a>
-            <p class="rb-credit">기반 오픈소스: rumantic/roblox-obby-tutorial (MIT License)</p>
-          </div>
-        </article>
-
-        <article class="rb-card" data-reveal>
-          <a class="rb-thumb" href="https://www.roblox.com/games/137562848494977" target="_blank" rel="noopener noreferrer" aria-label="로버는 못 깨는 타워 로블록스에서 보기">
-            <img src="assets/rb_rover_tower.webp" alt="로버는 못 깨는 타워 썸네일" width="1200" height="675" loading="lazy">
-            <span class="rb-genre">트롤 점프맵</span>
-            <span class="rb-ver">PRIVATE · v3</span>
-          </a>
-          <div class="rb-body">
-            <div class="rb-head">
-              <img class="rb-icon" src="assets/rb_rover_tower_icon.webp" alt="" width="256" height="256" loading="lazy">
-              <div><p class="rb-no">월드 07</p><h3>로버는 못 깨는 타워</h3></div>
-            </div>
-            <p class="rb-desc">총 높이 <b>58.7m</b>, 6층 수직 아파트 트롤 점프맵! 540도 회오리 스파이럴, 트러스 사다리, 월홉 존, 가짜 결승선을 뚫고 옥상 진짜 정상까지 올라가요.</p>
-            <ul class="chips"><li>58.7m 수직 타워</li><li>540° 스파이럴</li><li>가짜 결승선</li></ul>
-            <a class="btn btn-small" href="https://www.roblox.com/games/137562848494977" target="_blank" rel="noopener noreferrer">로블록스에서 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-
-        <article class="rb-card" data-reveal>
-          <a class="rb-art night" href="https://www.roblox.com/games/77366831380016" target="_blank" rel="noopener noreferrer" aria-label="99 나이트 30일 생존 로블록스에서 보기">
-            <span class="rb-genre">하루 10분 · 30일 생존</span>
-            <span class="rb-ver">PRIVATE · v2</span>
-            <span class="rb-emoji" aria-hidden="true">🌙</span>
-            <span class="rb-art-title">99 나이트 30일 생존</span>
-            <span class="rb-art-sub">하루 10분 · 생존 미션 4종 · 랜덤 버프 3종</span>
-          </a>
-          <div class="rb-body">
-            <div class="rb-head">
-              <span class="rb-icon rb-icon-emoji night" aria-hidden="true">🌙</span>
-              <div><p class="rb-no">월드 08</p><h3>99 나이트 30일 생존</h3></div>
-            </div>
-            <p class="rb-desc">하루가 진짜 <b>10분</b>! 하루 10분 안에 생존 미션 4종(클로버 조각·장작·그림자 등불·보물 상자)을 완료하고, 랜덤 버프 3종(스피드·보호막·시간 +30초)을 써 가며 <b>30일 생존</b>에 도전해요.</p>
-            <ul class="chips"><li>하루 10분</li><li>생존 미션 4종</li><li>랜덤 버프 3종</li><li>30일 생존 엔딩</li></ul>
-            <a class="btn btn-small" href="https://www.roblox.com/games/77366831380016" target="_blank" rel="noopener noreferrer">로블록스에서 보기 <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 05 · 굿즈 · 부스 ============ -->
-  <section class="section goods" id="goods" aria-labelledby="goodsTitle">
-    <div class="wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">07 · 굿즈 · 부스</p>
-        <h2 class="sec-title" id="goodsTitle">해피타운을 손에 들고 다닐 수 있게</h2>
-        <p class="sec-sub">오니클로버 피규어 박스, 로버 스티커 시트, 다꾸 다이어리, 그리고 H-26 오니클로버 부스 목업까지!</p>
-      </header>
-
-      <div class="goods-feature" data-reveal>
-        <button class="goods-shot big" type="button" data-lightbox data-full="assets/booth.webp" data-caption="H-26 오니클로버 부스 목업">
-          <img src="assets/booth.webp" alt="H-26 오니클로버 부스 목업" width="1080" height="1350" loading="lazy">
-        </button>
-        <div class="goods-feature-copy">
-          <span class="ribbon">H-26</span>
-          <h3>H-26 오니클로버 부스</h3>
-          <p>로버와 친구들이 가득한 민트빛 팝업 스토어, <b>H-26 오니클로버</b> 부스 목업이에요. 피규어 박스와 스티커, 다꾸 용품이 한자리에 모여 있어요.</p>
-          <ul class="chips"><li>부스 목업</li><li>피규어 박스 5종</li><li>스티커 시트</li><li>《오늘의 해피타운》 다꾸</li></ul>
-        </div>
-      </div>
-
-      <h3 class="sub-title" data-reveal>피규어 박스 5종</h3>
-      <div class="goods-grid">
-        <button class="goods-shot" type="button" data-lightbox data-full="assets/figure_box_collection.webp" data-caption="로버 해피타운 컬렉션 박스" data-reveal>
-          <img src="assets/figure_box_collection.webp" alt="로버 해피타운 컬렉션 박스" width="900" height="1125" loading="lazy">
-          <span>로버 해피타운 컬렉션 박스</span>
-        </button>
-        <button class="goods-shot" type="button" data-lightbox data-full="assets/figure_rover.webp" data-caption="동물즈 로버 피규어" data-reveal>
-          <img src="assets/figure_rover.webp" alt="동물즈 로버 피규어" width="800" height="1067" loading="lazy">
-          <span>동물즈 로버 피규어</span>
-        </button>
-        <button class="goods-shot" type="button" data-lightbox data-full="assets/figure_neuki.webp" data-caption="동물즈 늑이 피규어" data-reveal>
-          <img src="assets/figure_neuki.webp" alt="동물즈 늑이 피규어" width="800" height="1067" loading="lazy">
-          <span>동물즈 늑이 피규어</span>
-        </button>
-        <button class="goods-shot" type="button" data-lightbox data-full="assets/figure_silmeong.webp" data-caption="동물즈 실멍 피규어" data-reveal>
-          <img src="assets/figure_silmeong.webp" alt="동물즈 실멍 피규어" width="800" height="1067" loading="lazy">
-          <span>동물즈 실멍 피규어</span>
-        </button>
-        <button class="goods-shot" type="button" data-lightbox data-full="assets/figure_fairy.webp" data-caption="해피타운 요정 피규어" data-reveal>
-          <img src="assets/figure_fairy.webp" alt="해피타운 요정 피규어" width="800" height="1067" loading="lazy">
-          <span>해피타운 요정 피규어</span>
-        </button>
-      </div>
-
-      <div class="goods-duo">
-        <button class="goods-shot" type="button" data-lightbox data-full="assets/sticker_rover.webp" data-caption="로버 스티커 시트" data-reveal>
-          <img src="assets/sticker_rover.webp" alt="로버 스티커 시트" width="900" height="1200" loading="lazy">
-          <span>로버 스티커 시트</span>
-        </button>
-        <button class="goods-shot" type="button" data-lightbox data-full="assets/diary_happytown.webp" data-caption="《오늘의 해피타운》 다꾸 다이어리 펼침샷" data-reveal>
-          <img src="assets/diary_happytown.webp" alt="《오늘의 해피타운》 다꾸 다이어리 펼침샷" width="1000" height="750" loading="lazy">
-          <span>《오늘의 해피타운》 다꾸 다이어리 펼침샷</span>
-        </button>
-      </div>
-
-      <p class="tiny" data-reveal>※ 굿즈 이미지는 콘셉트 목업 미리보기예요. 실제 판매 일정과 가격은 추후 공식 안내로 알려 드릴게요.</p>
-    </div>
-  </section>
-
-  <!-- ============ 06 · 안전 안내 FAQ ============ -->
-  <section class="section faq" id="faq" aria-labelledby="faqTitle">
-    <div class="wrap faq-wrap">
-      <header class="sec-head" data-reveal>
-        <p class="eyebrow">08 · 안전 안내</p>
-        <h2 class="sec-title" id="faqTitle">자주 묻는 질문</h2>
-        <p class="sec-sub">오니클로버를 안전하고 즐겁게 즐기는 방법을 모아 두었어요.</p>
-      </header>
-
-      <div class="faq-list" data-reveal>
-        <details class="faq-item" open>
-          <summary>오니클로버는 어떤 세계관인가요?</summary>
-          <div class="faq-a"><p>해피타운의 히어로 로버와 동물즈 4인방, 해피타운 친구들과 악당들이 펼치는 오리지널 창작 세계관이에요. 모든 캐릭터와 이야기는 오니클로버만의 것으로, 다른 브랜드·채널과는 100% 분리되어 있어요.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>공식 로고와 캐릭터는 어떻게 쓰나요?</summary>
-          <div class="faq-a"><p>오니클로버의 로고·캐릭터·동화책·게임은 모두 오니클로버의 소중한 창작물이에요. 공식 콘텐츠와 굿즈, 게임에만 사용하고, 상표 출원도 마쳐 두었어요. 로고는 ‘크라운 클로버’ 심볼과 오니클로버 v2 로고를 사용해요.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>어린이 보호와 개인정보는 어떻게 지키나요?</summary>
-          <div class="faq-a"><p>이 페이지에는 개인 이름·학교·위치·연락처 같은 비공개 정보를 하나도 담지 않았어요. 온라인에서 새로운 친구를 만날 때는 꼭 보호자와 함께하고, 개인정보는 알려 주지 않기로 해요.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>로블록스 게임은 지금 플레이할 수 있나요?</summary>
-          <div class="faq-a"><p>8종 모두 로블록스에 게시를 마쳤고, 지금은 안전하게 비공개 테스트 중이에요. 공개로 전환되면 이 페이지의 바로가기 링크로 무료로 플레이할 수 있어요.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>화면 위 캐릭터들은 어떻게 노나요?</summary>
-          <div class="faq-a"><p>캐릭터를 누르면 폴짝 뛰며 인사하고, 꾹 잡고 끌면 다른 곳으로 옮길 수 있어요. 읽는 데 집중하고 싶다면 맨 위의 <b>‘캐릭터 놀이’</b> 버튼으로 언제든 쉬게 해 줄 수 있고, <b>‘전체 화면에서 놀기’</b>를 누르면 페이지 어디든 함께 돌아다녀요.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>동화책 《해피타운과 검은 유혹》은 몇 화까지 있나요?</summary>
-          <div class="faq-a"><p>시즌 1은 1화부터 8화까지 완결되어 있고, 이 페이지에는 주요 장면 미리보기 갤러리가 있어요. 카드를 누르면 크게 볼 수 있어요.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>캐릭터는 모두 몇 명인가요?</summary>
-          <div class="faq-a"><p>모두 <b>35명</b>이에요. 동물즈 4인, 성·가족 5명, 해피타운 친구 6명, 악당 5명, 도감 친구 8명, 이름 확인 중인 친구 7명이 모두 《오니클로버 캐릭터 도감》 화풍으로 통일되어 있어요. 정본 그림이 공개되기 전인 4명은 설정만 담은 ‘시안’ 카드로 소개해요.</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>오니클로버 노래와 뮤직비디오는 어떻게 보나요?</summary>
-          <div class="faq-a"><p>이 페이지의 <b>‘04 · 음악’</b>에서 로고송 〈네잎의 빛〉과 주제곡 〈질주! 네잎클로버〉 〈점프! 점프! 클로버 타워〉를 바로 들을 수 있어요. 가사도 펼쳐 볼 수 있고, 〈질주! 네잎클로버〉 리릭 뮤직비디오 v6 정본 풀배경 65컷 · 후렴 31초 하이라이트 영상과 65컷 컨택트 시트도 함께 있어요. (원곡 풀버전 3:12)</p></div>
-        </details>
-        <details class="faq-item">
-          <summary>오니클로버 데이는 언제인가요?</summary>
-          <div class="faq-a"><p>매년 7월 7일은 <b>🍀 오니클로버 데이 · 럭키데이 77</b>이에요.</p></div>
-        </details>
+      <div class="center reveal">
+        <button class="btn btn-soft" id="moreGames" type="button" aria-expanded="false" aria-controls="games">월드 4개 더 보기</button>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-in">
-    <div class="footer-brand">
-      <img src="assets/logo_oniclover.webp" alt="오니클로버" width="720" height="457" loading="lazy">
-      <p>네 마음에 필요한 한 조각을 찾아줄게!</p>
-    </div>
-    <nav class="footer-nav" aria-label="바닥글 섹션 이동">
-      <a href="#pillars">10대 기둥</a>
-      <a href="#pieces">4조각</a>
-      <a href="#characters">캐릭터 35명</a>
-      <a href="#story">동화책</a>
-      <a href="#music">음악 · MV</a>
-      <a href="#analytics">채널 분석</a>
-      <a href="#roblox">로블록스 8종</a>
-      <a href="#goods">굿즈 · 부스</a>
-      <a href="#faq">안전 안내</a>
-    </nav>
-    <div class="footer-meta">
-      <p>🍀 매년 7월 7일은 <b>오니클로버 데이 · 럭키데이 77</b></p>
-      <p>© 2026 오니클로버 ONICLOVER · 공식 인터랙티브 홈페이지 · 최근 업데이트 2026.12.30</p>
-      <p class="tiny">이 페이지는 어떤 개인정보도 수집하지 않아요.</p>
-    </div>
+<footer class="foot">
+  <div class="foot-in">
+    <img src="assets/clover_icon.png" alt="" width="26" height="30">
+    <p class="foot-brand">© 2026 오니클로버 ONICLOVER</p>
+    <p class="foot-note">캐릭터와 이야기, 그림과 음악은 모두 오니클로버의 창작물이에요.</p>
   </div>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-label="이미지 크게 보기">
-  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="닫기">✕</button>
-  <button class="lb-btn lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 이미지">‹</button>
-  <figure class="lb-figure">
-    <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
-    <figcaption id="lbCap"></figcaption>
-  </figure>
-  <button class="lb-btn lb-nav lb-next" id="lbNext" type="button" aria-label="다음 이미지">›</button>
+<!-- ============ 전체 친구 도감 ============ -->
+<dialog class="deck" id="deck" aria-labelledby="deckTitle">
+  <div class="deck-head">
+    <h2 id="deckTitle">오니클로버 친구들 35명</h2>
+    <button class="deck-close" id="deckClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>
+    </button>
+  </div>
+  <ul class="deck-grid" id="deckGrid"></ul>
 </dialog>
 
-<script src="app.js" defer></script>
+<script src="app.js"></script>
 </body>
 </html>
