@@ -17,6 +17,12 @@
 <body id="top">
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M12 0c.8 6.5 4.7 10.4 12 12-7.3 1.6-11.2 5.5-12 12-.8-6.5-4.7-10.4-12-12C7.3 10.4 11.2 6.5 12 0z"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M12 21.2S3.9 16.3 1.8 11.7C.1 7.9 2.4 4.5 5.9 4.5c2.1 0 4 1.1 4.9 2.9h2.4c.9-1.8 2.8-2.9 4.9-2.9 3.5 0 5.8 3.4 4.1 7.2-2.1 4.6-10.2 9.5-10.2 9.5z"/></symbol>
+  <symbol id="ic-clover" viewBox="0 0 24 24"><circle cx="7.6" cy="7.6" r="4.7"/><circle cx="16.4" cy="7.6" r="4.7"/><circle cx="7.6" cy="16.4" r="4.7"/><circle cx="16.4" cy="16.4" r="4.7"/><path d="M12 13.5c0 4.2-.9 6.4-2.8 8.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
 <header class="nav" id="nav">
   <div class="nav-in">
     <a class="brand" href="#top" aria-label="오니클로버 처음으로">
@@ -28,6 +34,7 @@
       <a href="#friends">동물즈</a>
       <a href="#story">이야기</a>
       <a href="#roblox">로블록스</a>
+      <a href="#goods">굿즈</a>
     </nav>
   </div>
 </header>
@@ -36,6 +43,8 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero" aria-labelledby="heroTitle">
+    <span class="hero-blob hero-blob-a" aria-hidden="true"></span>
+    <span class="hero-blob hero-blob-b" aria-hidden="true"></span>
     <div class="hero-copy">
       <p class="eyebrow">오니클로버 공식 홈페이지</p>
       <h1 id="heroTitle">네 마음에 필요한<br><span class="hl">한 조각</span>을 찾아줄게</h1>
@@ -48,13 +57,25 @@
 
     <div class="hero-stage">
       <div class="stage" id="stage" data-theme="rover">
-        <span class="stage-glow" aria-hidden="true"></span>
         <span class="stage-dot stage-dot-a" aria-hidden="true"></span>
         <span class="stage-dot stage-dot-b" aria-hidden="true"></span>
+        <span class="stage-dot stage-dot-c" aria-hidden="true"></span>
+        <span class="stage-glow" aria-hidden="true"></span>
+        <svg class="spark spark-1" aria-hidden="true"><use href="#ic-spark"/></svg>
+        <svg class="spark spark-2" aria-hidden="true"><use href="#ic-spark"/></svg>
+        <svg class="spark spark-3" aria-hidden="true"><use href="#ic-spark"/></svg>
+        <svg class="spark spark-4" aria-hidden="true"><use href="#ic-spark"/></svg>
+        <svg class="spark spark-5" aria-hidden="true"><use href="#ic-spark"/></svg>
         <p class="stage-bubble" id="stageBubble" role="status" aria-live="polite"></p>
         <button class="stage-char" id="stageChar" type="button" aria-label="로버에게 인사해 보기">
           <img id="stageImg" src="assets/critter_rover.webp" alt="로버" width="460" height="620" draggable="false">
         </button>
+        <button class="clover-pill" id="cloverPill" type="button" aria-label="클로버 모으기, 지금 0개">
+          <img src="assets/clover_icon.png" alt="" width="17" height="20">
+          <span class="clover-pill-label">클로버 모으기</span>
+          <b class="clover-count" id="cloverCount">0</b>
+        </button>
+        <div class="stage-burst" id="stageBurst" aria-hidden="true"></div>
       </div>
 
       <div class="stage-pills" role="tablist" aria-label="동물즈 친구 고르기">
@@ -63,7 +84,7 @@
         <button class="pill" type="button" role="tab" aria-selected="false" data-key="neuki"><img src="assets/critter_neuki.webp" alt="" width="404" height="620"><span>늑이</span></button>
         <button class="pill" type="button" role="tab" aria-selected="false" data-key="silmeong"><img src="assets/critter_silmeong.webp" alt="" width="398" height="620"><span>실멍</span></button>
       </div>
-      <p class="stage-hint">친구를 누르면 인사해요</p>
+      <p class="stage-hint">친구를 누르면 인사해요. 클로버를 모아도 돼요!</p>
     </div>
   </section>
 
@@ -71,6 +92,11 @@
   <section class="section" id="pieces" aria-labelledby="piecesTitle" style="--accent:#3FA968;--accent-ink:#217A45;--tint:#E8F5EA">
     <div class="wrap">
       <header class="sec-head reveal">
+        <span class="head-sparks" aria-hidden="true">
+          <svg class="hspark hspark-1"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-2"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-3"><use href="#ic-spark"/></svg>
+        </span>
         <p class="eyebrow">네잎클로버 네 조각</p>
         <h2 id="piecesTitle">네 조각을 고르면, 마음이 열려요</h2>
         <p class="sec-sub">로버는 네잎클로버 지팡이로 상대의 마음을 읽고, 필요한 조각을 골라 마법을 써요.</p>
@@ -112,6 +138,11 @@
   <section class="section section-white" id="friends" aria-labelledby="friendsTitle">
     <div class="wrap">
       <header class="sec-head reveal">
+        <span class="head-sparks" aria-hidden="true">
+          <svg class="hspark hspark-1"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-2"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-3"><use href="#ic-spark"/></svg>
+        </span>
         <p class="eyebrow">동물즈 4인방</p>
         <h2 id="friendsTitle">해피타운을 지키는 네 친구</h2>
         <p class="sec-sub">로버, 냥고, 늑이, 실멍. 서로 다른 매력으로 해피타운을 채워요.</p>
@@ -154,6 +185,11 @@
   <section class="section" id="story" aria-labelledby="storyTitle">
     <div class="wrap">
       <header class="sec-head reveal">
+        <span class="head-sparks" aria-hidden="true">
+          <svg class="hspark hspark-1"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-2"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-3"><use href="#ic-spark"/></svg>
+        </span>
         <p class="eyebrow">동화책과 노래</p>
         <h2 id="storyTitle">《해피타운과 검은 유혹》</h2>
         <p class="sec-sub">검은 유혹에 맞선 로버와 친구들의 이야기. 전 8화로 완결됐어요.</p>
@@ -182,7 +218,10 @@
               </button>
               <div class="track-body">
                 <div class="track-top"><span class="track-title">네잎의 빛</span><span class="track-time">0:36</span></div>
-                <div class="track-meta">오프닝 로고송</div>
+                <div class="track-meta-row">
+                  <span class="track-meta">오프닝 로고송</span>
+                  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
                 <div class="track-bar" aria-hidden="true"><span class="track-fill"></span></div>
               </div>
             </li>
@@ -194,7 +233,10 @@
               </button>
               <div class="track-body">
                 <div class="track-top"><span class="track-title">질주! 네잎클로버</span><span class="track-time">3:12</span></div>
-                <div class="track-meta">주제곡</div>
+                <div class="track-meta-row">
+                  <span class="track-meta">주제곡</span>
+                  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
                 <div class="track-bar" aria-hidden="true"><span class="track-fill"></span></div>
               </div>
             </li>
@@ -206,13 +248,39 @@
               </button>
               <div class="track-body">
                 <div class="track-top"><span class="track-title">점프! 점프! 클로버 타워</span><span class="track-time">3:10</span></div>
-                <div class="track-meta">주제곡</div>
+                <div class="track-meta-row">
+                  <span class="track-meta">주제곡</span>
+                  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                </div>
                 <div class="track-bar" aria-hidden="true"><span class="track-fill"></span></div>
               </div>
             </li>
           </ul>
         </article>
       </div>
+
+      <article class="card mv-card reveal" id="mv">
+        <div class="mv-video">
+          <video id="mvVideo" controls playsinline preload="none" poster="assets/mv_poster.webp" width="960" height="540" aria-label="질주! 네잎클로버 리릭 뮤직비디오 하이라이트">
+            <source src="assets/mv_highlight.mp4" type="video/mp4">
+            이 브라우저에서는 영상이 재생되지 않아요. <a href="assets/mv_highlight.mp4">영상 파일 내려받기</a>
+          </video>
+        </div>
+        <div class="mv-copy">
+          <p class="card-label">리릭 뮤직비디오</p>
+          <h3>질주! 네잎클로버</h3>
+          <p class="mv-desc">로버와 냥고, 늑이, 실멍이 날개를 펼치고 달려요. 풀배경 65컷 위로 노래와 가사가 리듬에 맞춰 흘러요.</p>
+          <ul class="mv-facts">
+            <li><b>곡</b><span>질주! 네잎클로버 (주제곡)</span></li>
+            <li><b>영상</b><span>후렴 하이라이트 31초, 960×540</span></li>
+            <li><b>구성</b><span>풀배경 65컷, 노래와 가사가 함께 나와요</span></li>
+          </ul>
+          <details class="mv-sheet">
+            <summary>65컷 컨택트 시트 보기</summary>
+            <img src="assets/mv_sheet.webp" alt="질주! 네잎클로버 리릭 뮤직비디오 65컷 컨택트 시트" width="1280" height="1481" loading="lazy">
+          </details>
+        </div>
+      </article>
 
       <div class="eps reveal">
         <div class="eps-head">
@@ -240,6 +308,11 @@
   <section class="section section-white" id="roblox" aria-labelledby="robloxTitle">
     <div class="wrap">
       <header class="sec-head reveal">
+        <span class="head-sparks" aria-hidden="true">
+          <svg class="hspark hspark-1"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-2"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-3"><use href="#ic-spark"/></svg>
+        </span>
         <p class="eyebrow">로블록스</p>
         <h2 id="robloxTitle">해피타운을 직접 뛰어놀 수 있어요</h2>
         <p class="sec-sub">8종의 월드를 로블록스에서 만들었어요. 지금은 비공개 테스트 중이에요.</p>
@@ -324,6 +397,129 @@
       <div class="center reveal">
         <button class="btn btn-soft" id="moreGames" type="button" aria-expanded="false" aria-controls="games">월드 4개 더 보기</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 하이라이트와 굿즈 미리보기 ============ -->
+  <section class="section" id="goods" aria-labelledby="goodsTitle">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="head-sparks" aria-hidden="true">
+          <svg class="hspark hspark-1"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-2"><use href="#ic-spark"/></svg>
+          <svg class="hspark hspark-3"><use href="#ic-spark"/></svg>
+        </span>
+        <p class="eyebrow">하이라이트와 굿즈 미리보기</p>
+        <h2 id="goodsTitle">해피타운을 손에 들고 다닐 수 있게</h2>
+        <p class="sec-sub">원작 손그림 하이라이트와 굿즈 미리보기 시안을 한자리에 모았어요.</p>
+      </header>
+
+      <h3 class="sub-head reveal"><svg class="sub-ico" aria-hidden="true"><use href="#ic-clover"/></svg>해피타운 하이라이트</h3>
+
+      <article class="hl-card hl-wide reveal">
+        <div class="hl-pic">
+          <img src="assets/art_all_cast.webp" alt="해피타운 친구들 35명 단체 손그림" width="886" height="512" loading="lazy">
+        </div>
+        <div class="hl-body">
+          <span class="chip chip-draw">원작 손그림</span>
+          <h4>해피타운 친구들 35명</h4>
+          <p>한 장에 모아 본 해피타운 친구들. 저마다 다른 표정과 이야기가 담겨 있어요.</p>
+        </div>
+      </article>
+
+      <div class="hl-duo">
+        <article class="hl-card reveal">
+          <div class="hl-pic">
+            <img src="assets/art_happytown_friends.webp" alt="해피타운 친구들이 모여 쉬는 손그림" width="561" height="512" loading="lazy">
+          </div>
+          <div class="hl-body">
+            <span class="chip chip-draw">원작 손그림</span>
+            <h4>옹기종기 모여 낮잠 한때</h4>
+            <p>로버와 친구들이 나란히 기대어 쉬는 손그림 한 컷이에요.</p>
+          </div>
+        </article>
+        <article class="hl-card reveal">
+          <div class="hl-pic">
+            <img src="assets/art_silmeong_garden.webp" alt="실멍이의 꽃밭 손그림" width="900" height="856" loading="lazy">
+          </div>
+          <div class="hl-body">
+            <span class="chip chip-draw">원작 손그림</span>
+            <h4>실멍이의 꽃밭</h4>
+            <p>하트 새싹에 물을 주며 꽃밭을 가꾸는 새벽의 힐러예요.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-head sub-head-goods reveal"><svg class="sub-ico" aria-hidden="true"><use href="#ic-clover"/></svg>굿즈 미리보기 시안</h3>
+
+      <div class="goods-grid">
+        <article class="g-card reveal">
+          <div class="g-pic">
+            <img src="assets/booth.webp" alt="H-26 오니클로버 부스 목업" width="1080" height="1350" loading="lazy">
+            <span class="chip chip-preview">미리보기 시안</span>
+          </div>
+          <h4 class="g-name">H-26 오니클로버 부스</h4>
+          <p class="g-sub">부스 목업</p>
+        </article>
+        <article class="g-card reveal">
+          <div class="g-pic">
+            <img src="assets/figure_box_collection.webp" alt="로버 해피타운 컬렉션 피규어 박스" width="900" height="1125" loading="lazy">
+            <span class="chip chip-preview">미리보기 시안</span>
+          </div>
+          <h4 class="g-name">로버 해피타운 컬렉션 박스</h4>
+          <p class="g-sub">피규어 박스</p>
+        </article>
+        <article class="g-card reveal">
+          <div class="g-pic">
+            <img src="assets/figure_rover.webp" alt="동물즈 로버 피규어" width="800" height="1067" loading="lazy">
+            <span class="chip chip-preview">미리보기 시안</span>
+          </div>
+          <h4 class="g-name">동물즈 로버 피규어</h4>
+          <p class="g-sub">피규어</p>
+        </article>
+        <article class="g-card reveal">
+          <div class="g-pic">
+            <img src="assets/figure_neuki.webp" alt="동물즈 늑이 피규어" width="800" height="1067" loading="lazy">
+            <span class="chip chip-preview">미리보기 시안</span>
+          </div>
+          <h4 class="g-name">동물즈 늑이 피규어</h4>
+          <p class="g-sub">피규어</p>
+        </article>
+        <article class="g-card reveal">
+          <div class="g-pic">
+            <img src="assets/figure_silmeong.webp" alt="동물즈 실멍 피규어" width="800" height="1067" loading="lazy">
+            <span class="chip chip-preview">미리보기 시안</span>
+          </div>
+          <h4 class="g-name">동물즈 실멍 피규어</h4>
+          <p class="g-sub">피규어</p>
+        </article>
+        <article class="g-card reveal">
+          <div class="g-pic">
+            <img src="assets/figure_fairy.webp" alt="해피타운 요정 피규어" width="800" height="1067" loading="lazy">
+            <span class="chip chip-preview">미리보기 시안</span>
+          </div>
+          <h4 class="g-name">해피타운 요정 피규어</h4>
+          <p class="g-sub">피규어</p>
+        </article>
+        <article class="g-card reveal">
+          <div class="g-pic">
+            <img src="assets/sticker_rover.webp" alt="로버 스티커 시트" width="900" height="1200" loading="lazy">
+            <span class="chip chip-preview">미리보기 시안</span>
+          </div>
+          <h4 class="g-name">로버 스티커 시트</h4>
+          <p class="g-sub">스티커</p>
+        </article>
+        <article class="g-card reveal">
+          <div class="g-pic g-pic-contain">
+            <img src="assets/diary_happytown.webp" alt="《오늘의 해피타운》 다꾸 다이어리 펼침샷" width="1000" height="750" loading="lazy">
+            <span class="chip chip-preview">미리보기 시안</span>
+          </div>
+          <h4 class="g-name">《오늘의 해피타운》 다꾸 다이어리</h4>
+          <p class="g-sub">다꾸 다이어리</p>
+        </article>
+      </div>
+
+      <p class="goods-note reveal">굿즈 이미지는 콘셉트 목업 미리보기 시안이에요. 실제 판매 일정과 가격은 나중에 공식 안내로 알려 드릴게요.</p>
     </div>
   </section>
 </main>

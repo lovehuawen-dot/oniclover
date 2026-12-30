@@ -1,9 +1,9 @@
 /* =========================================================
-   오니클로버 v7 app.js
+   오니클로버 v8 app.js
    1) 스크롤 등장
-   2) 히어로 캐릭터 무대 (인사말, 바운스, 친구 전환)
+   2) 히어로 캐릭터 무대 (인사말, 바운스, 친구 전환, 반짝이 터뜨리기, 클로버 모으기)
    3) 네잎클로버 네 조각 전환
-   4) 노래 플레이어
+   4) 노래 플레이어 + 리릭 뮤직비디오 연결
    5) 동화 1화~8화 가로 넘기기
    6) 로블록스 월드 더 보기
    7) 전체 친구 35명 도감
@@ -73,6 +73,9 @@
   const stageImg = $('#stageImg');
   const bubble = $('#stageBubble');
   const pills = $$('.pill');
+  const burstLayer = $('#stageBurst');
+  const cloverPill = $('#cloverPill');
+  const cloverCount = $('#cloverCount');
   let current = 'rover';
   let lineIndex = 0;
 
@@ -93,6 +96,36 @@
   stageImg.addEventListener('animationend', (e) => {
     if (e.animationName === 'bounce') stageChar.classList.remove('is-bounce');
   });
+
+  /* 무대 안에서만 터지는 하트, 클로버, 반짝임 */
+  const POP_KINDS = ['heart', 'clover', 'spark'];
+
+  function spawnBurst(origin, count, lateral) {
+    if (reduceMotion || !burstLayer || !stage) return;
+    const sRect = stage.getBoundingClientRect();
+    const total = count || 12;
+    const ox = origin ? origin.x - sRect.left : sRect.width / 2;
+    const oy = origin ? origin.y - sRect.top : sRect.height * 0.58;
+    const spreadX = lateral || 88;
+
+    for (let i = 0; i < total; i++) {
+      const kind = POP_KINDS[i % POP_KINDS.length];
+      const el = document.createElement('span');
+      el.className = `pop pop-${kind}`;
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 2.0;
+      const dist = 50 + Math.random() * 84;
+      el.style.left = (ox + (Math.random() - 0.5) * spreadX).toFixed(1) + 'px';
+      el.style.top = (oy + (Math.random() - 0.5) * 44).toFixed(1) + 'px';
+      el.style.setProperty('--dx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      el.style.setProperty('--dy', (Math.sin(angle) * dist).toFixed(1) + 'px');
+      el.style.setProperty('--rot', Math.round(Math.random() * 90 - 45) + 'deg');
+      el.style.setProperty('--sz', Math.round(11 + Math.random() * 9) + 'px');
+      el.style.animationDelay = (Math.random() * 0.07).toFixed(2) + 's';
+      el.innerHTML = `<svg aria-hidden="true"><use href="#ic-${kind}"/></svg>`;
+      burstLayer.appendChild(el);
+      window.setTimeout(() => el.remove(), 1300);
+    }
+  }
 
   function selectFriend(key, opts = {}) {
     const friend = FRIENDS[key];
@@ -118,7 +151,6 @@
     window.setTimeout(() => {
       stageImg.src = friend.img;
       stageImg.alt = friend.alt;
-      stageImg.width = friend.width || stageImg.width;
       stageChar.setAttribute('aria-label', `${friend.name}에게 인사해 보기`);
       stageChar.classList.remove('is-swap');
       bounce();
@@ -136,6 +168,7 @@
     lineIndex = (lineIndex + 1) % friend.lines.length;
     bounce();
     say(friend.lines[lineIndex]);
+    spawnBurst(null, 12);
   });
 
   // 마우스를 올려도 살짝 반겨요 (짧은 간격으로 반복되지 않게)
@@ -147,6 +180,35 @@
     lastHover = now;
     bounce();
   });
+
+  // 클로버 모으기: 누를 때마다 +1, 네 개와 열 개에서 특별한 반응이 열려요
+  const CLOVER_MILESTONES = {
+    4: '클로버가 네 조각 모였어! 마음이 반짝반짝!',
+    10: '클로버 열 개 모았어! 오늘 행운이 가득해!'
+  };
+  let clovers = 0;
+
+  if (cloverPill && cloverCount) {
+    cloverPill.addEventListener('click', () => {
+      clovers += 1;
+      cloverCount.textContent = String(clovers);
+      cloverPill.setAttribute('aria-label', `클로버 모으기, 지금 ${clovers}개`);
+      cloverPill.classList.remove('is-pop');
+      void cloverPill.offsetWidth;
+      cloverPill.classList.add('is-pop');
+      if (clovers >= 4) cloverPill.classList.add('is-lucky');
+      if (clovers >= 10) cloverPill.classList.add('is-full');
+
+      const pRect = cloverPill.getBoundingClientRect();
+      spawnBurst({ x: pRect.left + pRect.width / 2, y: pRect.top + pRect.height / 2 }, 6, 48);
+
+      const line = CLOVER_MILESTONES[clovers];
+      if (line) {
+        say(line);
+        spawnBurst(null, clovers >= 10 ? 18 : 12);
+      }
+    });
+  }
 
   // 첫 인사: 캐릭터가 자리 잡은 뒤 말을 건네요
   window.setTimeout(() => say(FRIENDS.rover.lines[0]), 650);
@@ -215,8 +277,9 @@
     btn.addEventListener('click', () => pickPiece(btn.dataset.key));
   });
 
-  /* ---------------- 4. 노래 플레이어 ---------------- */
+  /* ---------------- 4. 노래 플레이어 + 리릭 뮤직비디오 ---------------- */
   const tracks = $$('.track');
+  const mvVideo = $('#mvVideo');
 
   function fmtTime(sec) {
     if (!isFinite(sec) || sec < 0) return '0:00';
@@ -263,6 +326,7 @@
             if (!a.paused) a.pause();
           }
         });
+        if (mvVideo && !mvVideo.paused) mvVideo.pause();
         const playing = audio.play();
         if (playing && playing.catch) playing.catch(() => {});
       } else {
@@ -276,6 +340,16 @@
       if (isFinite(audio.duration)) audio.currentTime = ratio * audio.duration;
     });
   });
+
+  // 뮤직비디오를 재생하면 노래도 잠시 멈춰요
+  if (mvVideo) {
+    mvVideo.addEventListener('play', () => {
+      tracks.forEach((other) => {
+        const a = $('audio', other);
+        if (!a.paused) a.pause();
+      });
+    });
+  }
 
   /* ---------------- 5. 동화 1화~8화 가로 넘기기 ---------------- */
   const epTrack = $('#epTrack');
