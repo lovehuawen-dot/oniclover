@@ -1,5 +1,5 @@
 /* =========================================================
-   오니클로버 v10 app.js
+   오니클로버 v11 app.js
    1) 스크롤 등장
    2) 히어로 캐릭터 무대 (인사말, 바운스, 친구 전환, 반짝이 터뜨리기, 클로버 모으기)
    3) 네잎클로버 네 조각 전환
@@ -7,6 +7,7 @@
    5) 동화 1화~8화 가로 넘기기
    6) 로블록스 월드 더 보기
    7) 전체 친구 35명 도감
+   8) 스크롤 진행 막대, 헤더 그림자, 활성 메뉴, 맨 위로
    ========================================================= */
 (() => {
   'use strict';
@@ -471,5 +472,77 @@
       if (e.target === deck) deck.close();
     });
     deck.addEventListener('close', () => openDeck.focus({ preventScroll: true }));
+  }
+
+  /* ---------------- 8. 스크롤 진행 막대, 헤더 그림자, 활성 메뉴, 맨 위로 ---------------- */
+  const navEl = $('#nav');
+  const toTop = $('#toTop');
+  const progressBar = $('#scrollProgressBar');
+  let scrollTicking = false;
+
+  function onScrollFrame() {
+    scrollTicking = false;
+    const docEl = document.documentElement;
+    const y = window.scrollY || docEl.scrollTop || 0;
+    const max = docEl.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    if (navEl) navEl.classList.toggle('is-scrolled', y > 8);
+    if (toTop) {
+      const show = y > 600;
+      toTop.classList.toggle('is-on', show);
+      toTop.setAttribute('aria-hidden', show ? 'false' : 'true');
+    }
+  }
+
+  function requestScrollFrame() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    window.requestAnimationFrame(onScrollFrame);
+  }
+
+  window.addEventListener('scroll', requestScrollFrame, { passive: true });
+  window.addEventListener('resize', requestScrollFrame);
+  onScrollFrame();
+
+  if (toTop) {
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  const navLinks = $$('.nav-links a[href^="#"]');
+  const navTargets = navLinks
+    .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+
+  if (navLinks.length && navTargets.length && 'IntersectionObserver' in window) {
+    const inBand = new Map();
+    const markActive = () => {
+      const bandCenter = window.innerHeight * 0.42;
+      let activeId = null;
+      let closest = Infinity;
+      inBand.forEach((visible, id) => {
+        if (!visible) return;
+        const target = document.getElementById(id);
+        if (!target) return;
+        const dist = Math.abs(target.getBoundingClientRect().top - bandCenter);
+        if (dist < closest) {
+          closest = dist;
+          activeId = id;
+        }
+      });
+      navLinks.forEach((a) => {
+        const on = activeId !== null && a.getAttribute('href') === `#${activeId}`;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const navIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => inBand.set(entry.target.id, entry.isIntersecting));
+      markActive();
+    }, { rootMargin: '-38% 0px -56% 0px', threshold: 0 });
+    navTargets.forEach((target) => navIo.observe(target));
   }
 })();

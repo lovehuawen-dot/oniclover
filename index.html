@@ -11,6 +11,7 @@
      Google Search Console: <meta name="google-site-verification" content="발급받은 코드">
      Naver Search Advisor: <meta name="naver-site-verification" content="발급받은 코드">
 -->
+<meta name="google-site-verification" content="7Bblnoiplo_8DardlI32tvIeEy2zHEz-yxoO0qzpNVQ" />
 <meta name="theme-color" content="#FFF6E2">
 <link rel="canonical" href="https://oniclover.com/">
 <meta property="og:type" content="website">
@@ -46,7 +47,7 @@
       "alternateName": "ONICLOVER",
       "url": "https://oniclover.com/",
       "logo": "https://oniclover.com/assets/logo_oniclover.webp",
-      "sameAs": ["https://www.youtube.com/@oniclover"]
+      "sameAs": ["https://www.youtube.com/@oniclover", "https://www.instagram.com/oniclover16/", "https://v.daum.net/channel/550763/home"]
     },
     {
       "@type": "CreativeWorkSeries",
@@ -80,6 +81,8 @@
   <symbol id="ic-sprig" viewBox="0 0 32 20"><path d="M2 17.2c7.2-.2 13-3 18.2-9.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.6 15.2c-1.2-4 .8-7.2 5-8.4.2 4-1.6 7.2-5 8.4z"/><path d="M15.4 11c-.4-4 2.4-6.6 6.6-7-.2 4-2.4 6.4-6.6 7z"/><path d="M23 5.9c1.8-2.2 4.8-2.4 7-.8-1.8 2.2-4.8 2.4-7 .8z"/></symbol>
   <symbol id="ic-bow" viewBox="0 0 32 20"><path d="M14.4 10C10.4 5.2 5.4 2.4 2.8 3.4 1.8 7.4 3.6 12 6.8 13c3 .8 5.8-.6 7.6-3z"/><path d="M17.6 10c4-4.8 9-7.6 11.6-6.6 1 4-.8 8.6-4 9.6-3 .8-5.8-.6-7.6-3z"/><circle cx="16" cy="10" r="2.6"/><path d="M14.6 12.2c-1.4 2.4-3.2 4.4-5.6 6M17.4 12.2c1.4 2.4 3.2 4.4 5.6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
   <symbol id="ic-yt" viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15.2V8.8l5.5 3.2z"/></symbol>
+  <symbol id="ic-ig" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="17.1" cy="6.9" r="1.35" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-channel" viewBox="0 0 24 24"><path d="M4.2 4.4h15.6a1.9 1.9 0 0 1 1.9 1.9v9.4a1.9 1.9 0 0 1-1.9 1.9h-7.2l-4.8 3.7v-3.7H4.2a1.9 1.9 0 0 1-1.9-1.9V6.3a1.9 1.9 0 0 1 1.9-1.9z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><circle cx="8.4" cy="11" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r="1.35" fill="currentColor" stroke="none"/><circle cx="15.6" cy="11" r="1.35" fill="currentColor" stroke="none"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
@@ -96,6 +99,7 @@
       <a href="#goods">굿즈</a>
     </nav>
   </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 </header>
 
 <main id="main">
@@ -132,9 +136,18 @@
         <div class="hero-cta">
           <a class="btn btn-primary" href="#pieces">해피타운 구경하기</a>
           <a class="btn btn-ghost" href="#roblox">로블록스 해보기</a>
+          <span class="cta-break" aria-hidden="true"></span>
           <a class="btn btn-yt" href="https://www.youtube.com/@oniclover" target="_blank" rel="noopener noreferrer">
             <svg class="btn-yt-ico" aria-hidden="true"><use href="#ic-yt"/></svg>
-            <span>유튜브 공식 채널</span>
+            <span>유튜브</span>
+          </a>
+          <a class="btn btn-ig" href="https://www.instagram.com/oniclover16/" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-ig-ico" aria-hidden="true"><use href="#ic-ig"/></svg>
+            <span>인스타그램</span>
+          </a>
+          <a class="btn btn-daum" href="https://v.daum.net/channel/550763/home" target="_blank" rel="noopener noreferrer">
+            <svg class="btn-daum-ico" aria-hidden="true"><use href="#ic-channel"/></svg>
+            <span>다음 채널</span>
           </a>
         </div>
       </div>
@@ -753,10 +766,20 @@
     <img class="foot-logo" src="assets/clover_icon.png" alt="" width="34" height="40">
     <p class="foot-brand">© 2026 오니클로버 ONICLOVER</p>
     <p class="foot-note">캐릭터와 이야기, 그림과 음악은 모두 오니클로버의 창작물이에요.</p>
-    <a class="yt-btn-foot" href="https://www.youtube.com/@oniclover" target="_blank" rel="noopener noreferrer">
-      <svg class="yt-ico" aria-hidden="true"><use href="#ic-yt"/></svg>
-      <span>공식 유튜브 @oniclover</span>
-    </a>
+    <div class="foot-social">
+      <a class="yt-btn-foot" href="https://www.youtube.com/@oniclover" target="_blank" rel="noopener noreferrer">
+        <svg class="yt-ico" aria-hidden="true"><use href="#ic-yt"/></svg>
+        <span>공식 유튜브 @oniclover</span>
+      </a>
+      <a class="ig-btn-foot" href="https://www.instagram.com/oniclover16/" target="_blank" rel="noopener noreferrer">
+        <svg class="yt-ico ig-ico" aria-hidden="true"><use href="#ic-ig"/></svg>
+        <span>공식 인스타그램 @oniclover16</span>
+      </a>
+      <a class="daum-btn-foot" href="https://v.daum.net/channel/550763/home" target="_blank" rel="noopener noreferrer">
+        <svg class="yt-ico daum-ico" aria-hidden="true"><use href="#ic-channel"/></svg>
+        <span>공식 다음 채널</span>
+      </a>
+    </div>
   </div>
   <div class="foot-hills" aria-hidden="true">
     <svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false">
@@ -776,6 +799,10 @@
   </div>
   <ul class="deck-grid" id="deckGrid"></ul>
 </dialog>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로 올라가기" aria-hidden="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.6l7 7-1.7 1.7-4.1-4.1V19.4h-2.4V9.2L6.7 13.3 5 11.6z"/></svg>
+</button>
 
 <script src="app.js"></script>
 </body>
