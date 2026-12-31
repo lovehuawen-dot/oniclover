@@ -175,6 +175,113 @@ jobs:
               new=new.replace('</title>',' | 그림과 애니메이션</title>',1)
               new=new.replace('<meta name="description" content="','<meta name="description" content="'+about+' ',1)
           assert start in new
+          js=Path('app.js')
+          source=js.read_text()
+          people=json.loads(source.split('const CHARS = ',1)[1].split(';\n',1)[0])
+          assert len(people)==35
+          def slug(c):
+              return Path(c['img']).stem if c['img'] else {'아빠':'dad','사촌 오빠':'cousin-brother','악지':'akji','검연':'geomyeon'}[c['name']]
+          assert len(set(map(slug,people)))==35
+          def href(c): return '/characters/'+slug(c)+'/'
+          if 'li.append(pic, name, sub);' in source:
+              source=source.replace('li.append(pic, name, sub);',"""const entry=document.createElement('a');
+                entry.href="""+json.dumps({c['name']:href(c) for c in people},ensure_ascii=False)+"""[c.name];
+                entry.style.cssText='display:block;color:inherit;text-decoration:none';
+                entry.append(pic,name,sub);
+                li.append(entry);""")
+              js.write_text(source)
+          title='오니클로버 공식 홈페이지 | ONICLOVER 손그림 영상과 캐릭터 도감'
+          summary='오니클로버(ONICLOVER)는 손그림 뮤직비디오와 캐릭터 애니메이션을 만드는 유튜브 채널입니다. 공식 홈페이지에서 로버와 해피타운 친구 35명의 도감, 동화 8편과 최신 영상을 만나보세요.'
+          if 'id="characterIndex"' not in new:
+              new=re.sub(r'<title>.*?</title>','<title>'+title+'</title>',new,1)
+              for key,value in [('og:title',title),('twitter:title',title),('description',summary),('og:description',summary),('twitter:description',summary)]:
+                  new=re.sub('((?:name|property)="'+key+'" content=")[^"]*',lambda m:m[1]+value,new)
+              new=new.replace('네잎클로버 지팡이의 네 조각으로 해피타운의 행복을 지키는 로버와 친구들의 이야기. 오니클로버 공식 홈페이지.',summary)
+              new=new.replace('네잎클로버 지팡이의 네 조각으로 해피타운의 행복을 지키는 로버와 친구들의 이야기.</p>','오니클로버 공식 홈페이지에서 손그림 영상과 해피타운 친구들을 만나보세요.</p>')
+              new=new.replace('해피타운을 지키는 네 친구</h2>','오니클로버 캐릭터 도감</h2>')
+              for c in people[:4]:
+                  label=c['name']
+                  new=new.replace('<h3>'+label+'</h3>',f'<h3><a style="color:inherit;text-underline-offset:5px" href="{href(c)}">{label} →</a></h3>')
+              marker='<button class="btn btn-soft" id="openDeck"'
+              assert marker in new
+              new=new.replace(marker,'<a id="characterIndex" class="btn btn-soft" style="margin:6px" href="/characters/">35명 상세 도감 →</a> '+marker)
+              new=new.replace('전체 친구 35명 보기','한눈에 보기')
+              new=new.replace('<script src="app.js">','<script src="app.js?v=characters35">')
+          prompts="""슬픈 친구에게 희망, 믿음, 사랑, 행운 중 어떤 조각을 건네고 싶나요?
+          냥고가 우산으로 친구를 지켜 준 뒤에 할 말을 ‘냥’으로 끝내 보세요.
+          늑이의 추리책에 냥고가 남긴 단서가 있다면 무엇일까요?
+          실멍의 하트 새싹에서 어떤 모양의 꽃이 피면 좋을까요?
+          세미가 로버에게 건네고 싶은 응원의 한마디를 떠올려 보세요.
+          로버가 집에 돌아왔을 때 엄마에게 가장 먼저 들려줄 이야기는 무엇일까요?
+          아빠와 로버가 해피타운을 산책한다면 어디에서 잠깐 쉬어 갈까요?
+          사촌 오빠와 로버가 함께 해 보고 싶은 놀이를 상상해 보세요.
+          사촌 언니에게 해피타운의 어떤 곳을 소개하고 싶나요?
+          미나가 어둠을 거두면 가장 먼저 어떤 색이 보일까요?
+          사이다 악마에게 딱 한 가지 심부름을 부탁한다면 무엇일까요?
+          노미의 이름표 옆에 어울리는 작은 그림을 찾는다면요?
+          큐피트가 화살 대신 편지를 보낸다면 무슨 말을 적을까요?
+          요정이 건네는 행복을 한 가지 색으로 표현해 보세요.
+          로버의 응원 깃발에는 어떤 문구가 어울릴까요?
+          대마왕의 원래 마음을 찾아주려면 어떤 조각이 필요할까요?
+          보석보다 더 소중한 것을 하나 보여 준다면 무엇을 고르겠어요?
+          완비의 빨간 뿔과 표정을 번갈아 보면 어떤 느낌이 드나요?
+          악지가 마녀의 조수가 된 날을 한 장면으로 그려 볼까요?
+          검연의 속삭임을 선 하나로 그린다면 어떤 모양일까요?
+          바람이 지나간 자리에 엘프가 남긴 흔적을 상상해 보세요.
+          발레 인형의 춤을 잠시 멈출 수 있다면 무엇을 해 주고 싶나요?
+          멜티가 펼친 책에 어떤 해결법이 쓰여 있으면 좋을까요?
+          얼음의 요정에게 가장 잘 어울리는 겨울 풍경은 무엇일까요?
+          번개 요정의 빠른 움직임을 그림 한 장에 어떻게 담을까요?
+          잠깐 쉴 수 있는 시간이 생기면 이 대학생에게 무엇을 권하고 싶나요?
+          별 지팡이로 선물 상자 안에 무엇을 넣을까요?
+          빨간 마스크를 보고 떠오르는 별명을 지어 보세요.
+          브이 포즈와 반짝이는 눈에 어떤 이름이 어울릴까요?
+          별이 그려진 티셔츠와 주근깨 중 무엇이 먼저 보였나요?
+          매니저가 오늘 챙길 첫 번째 일정은 무엇일까요?
+          파란 눈에 비친 해피타운의 모습을 상상해 보세요.
+          회색과 초록색 사이에 한 가지 색을 더한다면요?
+          보라색 눈과 연노란 머리에서 어떤 분위기가 느껴지나요?
+          윙크하는 이 친구는 누구에게 신호를 보내고 있을까요?""".splitlines()
+          assert len(prompts)==len(people)
+          
+          style="""@font-face{font-family:Pre;src:url(/fonts/PretendardVariable.woff2)}*{box-sizing:border-box}body{margin:0;color:#29243c;background:#fffdf6;font:18px/1.7 Pre,sans-serif;word-break:keep-all}a{color:inherit;text-decoration:none;font-weight:750}a:hover{text-decoration:underline}nav,main,footer{width:min(1080px,90%);margin:auto}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:24px 0;font-size:16px}nav img{vertical-align:middle;width:54px;margin-right:10px}.intro{background:var(--paper);border-radius:40px;display:grid;grid-template-columns:43% auto;gap:6%;padding:5%;align-items:center}.portrait{width:100%;background:white;aspect-ratio:3/4;object-fit:contain;padding:6%;border-radius:42% 42% 22px 22px}h1,h2,p{margin:0}h1{font-size:clamp(42px,5vw,72px);letter-spacing:-.055em;line-height:1.12;margin:18px 0 10px}h2{font-size:clamp(24px,3vw,33px);letter-spacing:-.04em;line-height:1.35}small{font-weight:800;letter-spacing:.06em;font-size:14px}.story{display:grid;grid-template-columns:1fr 200px;gap:8%;align-items:center;margin:52px auto;max-width:880px}.story p{margin-top:16px}.cover{text-align:center;font-size:15px;display:block}.cover img{width:100%;border-radius:10px;box-shadow:0 6px 16px #34224216}.gallery,.others{display:flex;gap:16px;margin:24px 0 48px;justify-content:center;flex-wrap:wrap}figure{margin:0;text-align:center;flex:1 1 180px;max-width:300px}figure img{width:100%;height:210px;object-fit:contain;background:white;border-radius:24px}.others a{padding:13px 22px;background:var(--c);border-radius:40px}footer{border-top:1px solid #dedbd4}@media(max-width:670px){.intro,.story{display:block}.intro{text-align:center;padding:28px 16px}.portrait{display:block;max-width:218px;margin:0 auto 24px}.story{margin:32px 5%}.cover{max-width:180px;margin:22px auto}.others{gap:8px}.others a{font-size:15px;padding:10px 15px}nav,footer{font-size:14px}body{font-size:17px}} .all{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:16px;margin:30px 0}.all a{background:#fff;border-radius:22px;padding:12px;text-align:center}.all img,.token{width:100%;aspect-ratio:3/4;object-fit:contain;display:grid;place-items:center;font-size:64px}.others{justify-content:space-between}p{overflow-wrap:anywhere}"""
+          def render(pathname,heading,desc,image,schema,content):
+              folder=Path(pathname.strip('/'))
+              folder.mkdir(exist_ok=True,parents=True)
+              target=folder/'index.html'
+              if target.exists():return
+              target.write_text(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(heading)}</title><meta name="description" content="{esc(desc)}">
+          <link rel="canonical" href="{base+pathname}"><link rel="icon" href="{icon}"><meta property="og:title" content="{esc(heading)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:site_name" content="{name}"><meta property="og:url" content="{base+pathname}"><meta property="og:image" content="{base+image}"><style>{style}</style>{ld(schema)}</head>
+          <body><nav><a href="/"><img src="{icon}" alt="">오니클로버</a><a href="/characters/">전체 도감</a></nav><main>{content}</main><footer><a href="/videos.html">영상 모음</a><a href="{yt}">공식 유튜브 ↗</a></footer></body></html>''')
+          def art(c):
+              if c['img']:return f"""<img src="/{c['img']}" alt="{esc(c['name'])} 원화">"""
+              return '<span class="token" aria-hidden="true">'+c['emoji']+'</span>'
+          items=[]
+          cards=''
+          chapters=re.findall(r'alt="(\d)화 ([^"]+)"',new)
+          assert len(chapters)==8
+          roles=re.findall(r'<p class="friend-desc">([^<]+)',new)
+          for j,c in enumerate(people):
+              label=c['name']
+              link=href(c)
+              img='/'+c['img'] if c['img'] else '/assets/logo_oniclover.webp'
+              sub=c['sub']
+              ep=[3,1,1,1,3,4,4,4,4,6,6,1,7,8,1,5,5,1,2,2][j] if j<20 else 8
+              story=chapters[ep-1][1]
+              detail=roles[j] if j<4 else ('검연과 악지는 행복한 마을 해피타운을 유혹해요. 로버는 가족과 친구들과 함께 마을을 지키러 나서요.' if label in ['악지','검연'] else '')
+              desc=f'오니클로버 캐릭터 도감의 {label}. {sub}. '+detail
+              prev,nxt=people[j-1],people[(j+1)%len(people)]
+              color=['#d6f4d9','#ffe6af','#e3dcff','#cdeef6'][j%4]
+              items.append({'@type':'ListItem','position':j+1,'name':label,'url':base+link})
+              cards+=f'<a href="{link}">{art(c)}{esc(label)}</a>'
+              image=art(c).replace('<img ','<img class="portrait" ')
+              schema={'@type':'WebPage','name':label+' | 오니클로버 캐릭터 도감','url':base+link,'inLanguage':'ko-KR','isPartOf':{'@id':base+'/#website'},'about':{'@type':'Thing','name':label,'description':sub},'description':desc}
+              if c['img']:schema['image']=base+img
+              content=f'''<header class="intro" style="--paper:{color}">{image}<div><small>오니클로버 캐릭터 도감　{j+1:02} / 35</small><h1>{esc(label)}</h1><p>{esc(sub)}</p></div></header>
+          <section class="story"><div><p>{detail}</p><small style="display:block;margin:20px 0 6px">상상해 봐요</small><h2>{prompts[j]}</h2><p><a href="/#story">《해피타운과 검은 유혹》 동화 모음 →</a></p></div><a class="cover" href="/#story"><img src="/assets/story_ep{ep:02}.webp" alt="{story} 표지">함께 읽기 · {ep}화 {story}</a></section>
+          <div class="others"><a style="--c:#e5f6df" href="{href(prev)}">← {esc(prev['name'])}</a><a style="--c:#ffebbb" href="{href(nxt)}">{esc(nxt['name'])} →</a></div>'''
+              render(link,schema['name'],desc,img,schema,content)
+          render('/characters/','오니클로버 캐릭터 도감 | 해피타운 친구 35명','로버, 냥고, 늑이, 실멍과 함께 오니클로버의 캐릭터 35명을 만나 보세요.','/assets/logo_oniclover.webp',{'@type':'ItemList','itemListElement':items},'<small>ONICLOVER　/　35</small><h1>해피타운 친구들</h1><p>친구를 골라 그림과 이야기를 만나 보세요.</p><div class="all">'+cards+'</div>')
           home.write_text(new)
           site=Path('sitemap.xml')
           ns='http://www.sitemaps.org/schemas/sitemap/0.9'
@@ -188,6 +295,9 @@ jobs:
                   node.find('{*}lastmod').text=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
           for u in ['/videos.html']+[path(i) for i in videos]:
               ET.SubElement(ET.SubElement(root,'url'),'loc').text=base+u
+          existing={node.findtext('{*}loc') for node in root}
+          for link in ['/characters/']+[href(c) for c in people]:
+              if base+link not in existing: ET.SubElement(ET.SubElement(root,'url'),'loc').text=base+link
           ET.indent(tree)
           tree.write(site,encoding='utf-8',xml_declaration=True)
           assert len(ET.parse(site).getroot())>=len(videos)+2
@@ -197,7 +307,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A -- index.html videos.html sitemap.xml .github/public-videos.json
+          git add -A -- characters app.js index.html videos.html sitemap.xml .github/public-videos.json
           if [ -d watch ]; then git add -A -- watch; fi
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
