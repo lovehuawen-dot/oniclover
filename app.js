@@ -459,7 +459,11 @@
       sub.textContent = c.sub;
       sub.title = c.sub;
 
-      li.append(pic, name, sub);
+      const entry=document.createElement('a');
+      entry.href={"로버": "/characters/rover/", "냥고": "/characters/nyango/", "늑이": "/characters/neuki/", "실멍": "/characters/silmeong/", "세미": "/characters/semi/", "엄마": "/characters/mom/", "아빠": "/characters/dad/", "사촌 오빠": "/characters/cousin-brother/", "사촌 언니": "/characters/cousin/", "마녀 (미나)": "/characters/witch/", "사이다 악마": "/characters/cider/", "노미": "/characters/nomi/", "큐피트": "/characters/cupid/", "요정": "/characters/fairy/", "로버 팬": "/characters/roverfan/", "대마왕": "/characters/demonking/", "부자의 악마": "/characters/greed/", "완비": "/characters/wanbi/", "악지": "/characters/akji/", "검연": "/characters/geomyeon/", "지나가던 엘프": "/characters/elf/", "저주가 걸린 발레 인형": "/characters/ballerina/", "멜티 아이스크림": "/characters/melty/", "얼음의 요정": "/characters/ice_fairy/", "번개 요정": "/characters/lightning_fairy/", "공부에 지친 대학생": "/characters/student/", "생일 요정": "/characters/birthday/", "빨간 마스크 느낌 캐릭터": "/characters/mask/", "미정 친구 #21": "/characters/m21/", "미정 친구 #22": "/characters/m22/", "미정 친구 #23": "/characters/m23/", "미정 친구 #24": "/characters/m24/", "미정 친구 #25": "/characters/m25/", "미정 친구 #26": "/characters/m26/", "미정 친구 #27": "/characters/m27/"}[c.name];
+      entry.style.cssText='display:block;color:inherit;text-decoration:none';
+      entry.append(pic,name,sub);
+      li.append(entry);
       deckGrid.appendChild(li);
     });
 
