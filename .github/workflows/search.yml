@@ -111,6 +111,7 @@ jobs:
           def parts(d):
               return [s.strip() for s in re.split(r'(\n|https?://\S+|[@#]\S+|요유즈|유다TV|오니클로버)',d) if s.strip()]
           past=cache.get('titles',{})
+          if videos.get('OISt1r28KsE',[''])[0]=="QWER 'Blue Whale' Digital Drawing Cover M/V 🌊":past['OISt1r28KsE']=[videos['OISt1r28KsE'][0],"초3이 그린 QWER '흰수염고래' 디지털 드로잉 커버 M/V 🌊"]
           titles={i:past[i][1] if i in past and past[i][0]==v[0] else v[0] for i,v in videos.items()}
           quality=cache.get('quality',{})
           import base64,gzip
@@ -526,7 +527,7 @@ jobs:
           Nf9+a8d9NjG/FbmVmUSpr1ccZzflQcE0h0UBZc7yH//xH/8XPHZyfYEpBwA=
           ''')))
           quality.update({i:[t,descs.get(i,''),v] for i,(t,_,v) in seed['videos'].items() if titles.get(i)==t})
-          cache.setdefault('text',{}).update(seed['cast'])
+          cache.setdefault('text',{}).update({k:v for k,v in seed['cast'].items() if v})
           quality={i:e for i,e in quality.items() if i in titles and e[:2]==[titles[i],descs.get(i,'')]}
           texts={x for i,t in titles.items() if i not in quality for x in parts(t)}|{x for pic,lines in profiles.values() for x in lines}|{x for i,v in descs.items() if i not in quality for x in parts(v)}
           def source(x):
