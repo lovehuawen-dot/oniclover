@@ -225,6 +225,7 @@ jobs:
                   if lang=='en' and not re.search('[가-힣ぁ-ヿ一-鿿]',t) and '@' not in titles[i] and not t.startswith('#'):title=t
                   if i in reviewed and reviewed[i][0]==titles[i]:title=reviewed[i][1][lang]
                   desc=' '.join(tr(x) for x in parts(descs.get(i,''))) or title+' · '+intro
+                  if i=="XRQ-Aiy0UOI" and descs.get(i)=="소연(SOYEON)의 '퇴사할게여 (Narr. 기안84)'를 듣고, 가사 속 이야기를 그림 장면으로 표현해 보았습니다. 🎵 원곡: 소연(SOYEON) - 퇴사할게여 (Narr. 기안84) 💿 앨범: 끝내주는 인생 🎬 Original Music Video: i-dle (아이들) 공식 유튜브 채널 본 영상은 원곡에서 영감을 받아 제작한 팬메이드 그림 쇼츠입니다. #퇴사할게여 #소연 #SOYEON #기안84 #아이들 #팬아트 #그림쇼츠 #shorts @official_i_dle":desc={"en":"I turned the story in SOYEON’s song into a series of drawings for this fan-made Short. Original video on the official i-dle channel. 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","ja":"ソヨンの歌の物語を絵で表現したファン制作のショートです。元のMVは i-dle 公式チャンネルで見られます。 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","zh-Hans":"我把田小娟歌里的故事画成了这部同人短片。原版音乐视频请看 i-dle 官方频道。 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","zh-Hant":"我把田小娟歌裡的故事畫成了這部粉絲短片。原版音樂錄影帶請看 i-dle 官方頻道。 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","es":"Convertí la historia de la canción de SOYEON en una serie de dibujos para este corto de fan. El vídeo original está en el canal oficial de i-dle. 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","pt-BR":"Transformei a história da música de SOYEON em desenhos para este curta de fã. O clipe original está no canal oficial do i-dle. 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","vi":"Mình đã vẽ câu chuyện trong bài hát của SOYEON thành một video ngắn của người hâm mộ. Xem MV gốc trên kênh chính thức của i-dle. 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","id":"Aku menggambar kisah dalam lagu SOYEON untuk video pendek buatan penggemar ini. Video aslinya ada di kanal resmi i-dle. 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","th":"ฉันวาดเรื่องราวในเพลงของโซยอนเป็นภาพในคลิปสั้นที่แฟนเพลงทำขึ้น ดูมิวสิกวิดีโอต้นฉบับได้ที่ช่องทางการของ i-dle 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생","ru":"Я передала историю песни Соён в рисунках для этого фанатского ролика. Оригинальный клип на официальном канале i-dle. 🎵 SOYEON – 퇴사할게여 (Narr. 기안84) 💿 끝내주는 인생"}[lang]+" "+" ".join(x for x in parts(descs[i]) if x.startswith(("#","@")))
                   yt='https://www.youtube.com/watch?v='+i
                   body=f'<iframe title="{esc(title)}" src="https://www.youtube-nocookie.com/embed/{i}" loading="lazy" style="border:0;width:100%;aspect-ratio:16/9;border-radius:18px" allowfullscreen></iframe><p><time>{esc(d)}</time> {esc(l)} · <a href="{yt}">{watch} ↗</a></p><p>{esc(desc)}</p><small dir="auto">{esc(titles[i])}</small>'
                   detail(path,title,desc,pic,body,{'@type':'VideoObject','uploadDate':d,'thumbnailUrl':pic,'sameAs':yt,'embedUrl':'https://www.youtube-nocookie.com/embed/'+i})
@@ -297,12 +298,22 @@ jobs:
           from pathlib import Path
           p=json.loads(Path('/tmp/changes.json').read_text())
           if not p['urlList']:sys.exit(0)
-          for attempt in range(24):
+          import xml.etree.ElementTree as ET
+          def locations(xml):
+              return {u.findtext('{*}loc') for u in ET.fromstring(xml)}
+          expected=locations(Path('sitemap.xml').read_bytes())
+          for attempt in range(12):
               try:
                   with net.urlopen(p['keyLocation'],timeout=10) as r:assert r.read().decode().strip()==p['key']
-                  with net.urlopen('https://'+p['host']+'/sitemap.xml?build='+str(time.time_ns()),timeout=12) as r:assert r.read()==Path('sitemap.xml').read_bytes()
+                  url='https://'+p['host']+'/sitemap.xml'
+                  with net.urlopen(url if attempt%2==0 else url+'?build='+str(time.time_ns()),timeout=12) as r:
+                      actual=locations(r.read())
+                      print('Verified host key, sitemap URLs',len(actual),'expected',len(expected),flush=True)
+                      assert actual==expected
                   break
-              except (AssertionError,OSError):time.sleep(10)
+              except (AssertionError,OSError,ET.ParseError) as err:
+                  print('Waiting for Pages',type(err).__name__,str(err)[:90],flush=True)
+                  time.sleep(10)
           else:raise RuntimeError('Public sitemap or verification file pending')
           request=net.Request('https://api.indexnow.org/indexnow',data=json.dumps(p).encode(),headers={'Content-Type':'application/json; charset=utf-8'})
           with net.urlopen(request,timeout=30) as response:
