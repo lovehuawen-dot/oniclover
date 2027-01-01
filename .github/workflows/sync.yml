@@ -57,6 +57,7 @@ jobs:
               print('::warning::Public feed unavailable: '+str(err))
               pass
           import time
+          candidates={}
           def public_catalog():
               # Only anonymous uploads metadata. No account, cookies, video or audio.
               pid='UU'+cid[2:]
@@ -79,6 +80,7 @@ jobs:
                   if row.get('availability') in ('private','unlisted','subscriber_only','premium_only') or row.get('title') in ('[Deleted video]','[Private video]'): continue
                   if row.get('live_status')=='is_upcoming': continue
                   assert row.get('channel_id') in (cid,None)
+                  if row.get('duration') and row['duration']>0 and row.get('live_status') not in ('is_live','is_upcoming'):candidates[key]=row
                   out[key]=row['title'].replace(chr(0xfffc),'').strip()
               return out
           
@@ -112,11 +114,37 @@ jobs:
               if not videos[i][1]:
                   del videos[i]
                   (Path('watch')/i/'index.html').unlink(missing_ok=True)
+          for i in [k for k in public if k not in videos and k in candidates][:8]:
+              # A missing feed date must never become a fabricated publication date.
+              try:
+                  cmd=['python3','-P','-m','yt_dlp','--ignore-config','--skip-download','--dump-single-json','--no-playlist','--ignore-no-formats-error','--retries','1','--socket-timeout','10','https://www.youtube.com/watch?v='+i]
+                  proc=subprocess.run(cmd,capture_output=True,check=True,timeout=35)
+                  item=json.loads(proc.stdout)
+                  if item.get('channel_id')!=cid or item.get('id')!=i or item.get('availability')!='public':continue
+                  if item.get('live_status') in ('is_live','is_upcoming'):continue
+                  day=datetime.datetime.strptime(item['upload_date'],'%Y%m%d').date()
+                  if day>datetime.datetime.now(datetime.timezone.utc).date():continue
+                  videos[i]=[public[i],day.isoformat(),item.get('duration_string') or '']
+              except Exception:print('::warning::Waiting for verifiable upload metadata')
           for i in videos:
               if public[i]: videos[i][0]=public[i]
           print('Public:',len(videos),'removed:',len(removed),'restored:',restored)
           assert set(videos)<=set(public)
           videos=dict(sorted(videos.items(),key=lambda p:p[1][1],reverse=True))
+          if videos==json.loads(db.read_text()) and all((Path('watch')/i/'index.html').exists() for i in videos):
+              print('No public video changes. Keep localized pages intact.')
+              raise SystemExit(0)
+          stale=set()
+          for language in 'en ja zh-hans zh-hant es pt-br vi id th ru'.split():
+              for page in (Path(language)/'watch').glob('*/index.html'):
+                  if page.parent.name in videos or 'data-auto-localized' not in page.read_text():continue
+                  stale.add(base+'/'+str(page.parent)+'/')
+                  page.unlink()
+              for page in (Path(language)/'index.html',Path(language)/'videos.html'):
+                  if page.exists() and stale:
+                      doc=page.read_text()
+                      doc=re.sub('<a href="([^"]+)"><img loading="lazy"[^>]*><time>.*?</a>',lambda m:'' if m[1] in stale else m[0],doc,flags=re.S)
+                      page.write_text(doc)
           db.write_text(json.dumps(videos,ensure_ascii=False,indent=2)+'\n')
           esc=html.escape
           def ld(obj):
@@ -290,7 +318,7 @@ jobs:
           root=tree.getroot()
           for node in list(root):
               u=node.findtext('{*}loc')
-              if u.startswith((base+'/videos.html',base+'/watch/')):root.remove(node)
+              if u in stale or u.startswith((base+'/videos.html',base+'/watch/')):root.remove(node)
               if u==base+'/' and old!=new:
                   node.find('{*}lastmod').text=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
           for u in ['/videos.html']+[path(i) for i in videos]:
@@ -307,7 +335,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A -- characters app.js index.html videos.html sitemap.xml .github/public-videos.json
+          git add -A -- en ja zh-hans zh-hant es pt-br vi id th ru characters app.js index.html videos.html sitemap.xml .github/public-videos.json
           if [ -d watch ]; then git add -A -- watch; fi
           if ! git diff --cached --quiet; then
             git config user.name "github-actions[bot]"
