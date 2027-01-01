@@ -465,11 +465,11 @@ def _display_title(i):
     if oni and isinstance(v,list) and len(v)>1 and v[1].strip() and raw is not None and v[0]==raw:
         return v[1]
     return raw
-_card=re.compile(r'<a href="/watch/([A-Za-z0-9_-]{11})/"><img loading="lazy" src="https://i\.ytimg\.com/vi/\1/hqdefault\.jpg" alt="">(<small>.*?</small>)<span>(.*?)</span></a>')
+_card=re.compile(r'<a href="/watch/([A-Za-z0-9_-]{11})/"><img [^>]*?src="https://i\.ytimg\.com/vi/\1/hqdefault\.jpg"[^>]*>(<small>.*?</small>)<span>(.*?)</span></a>')
 def _fix_card(m):
     i=m.group(1)
-    t=_display_title(i) if oni else None
-    if t is None:
+    t=_display_title(i)
+    if not t:
         t=html.unescape(re.sub('<[^>]+>','',m.group(3)))
     e=_esc(t)
     return f'<a href="/watch/{i}/"><img loading="lazy" decoding="async" src="https://i.ytimg.com/vi/{i}/hqdefault.jpg" alt="{e}">{m.group(2)}<span>{e}</span></a>'
