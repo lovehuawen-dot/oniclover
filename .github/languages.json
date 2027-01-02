@@ -1153,6 +1153,7 @@
    "es": "El video es un fan/fan cover.",
    "id": "Video yang ditayangkan adalah Fan / Fan Cover.",
    "ja": "↓️見た動画はファンアート/ファンカバーです。",
+   "pt-BR": "O vídeo é um fã/fã cover.",
    "ru": "☀️ Смотреть видео с фан-арт / фан-кавер",
    "vi": "☀️ Xem video là fanart / fan cover",
    "zh-Hans": "↓️看的视频是PANAT / 粉丝覆盖",
@@ -1244,12 +1245,14 @@
   },
   "가사 중에 \"어딘지 몰라 안 가는 건 아니야\"라는 말이 참 와닿더라.": {
    "es": "En el caso de que “no sé dónde ir”.",
-   "ja": "「どこに行くかわからない」という言葉が、まさかつつつある。"
+   "ja": "「どこに行くかわからない」という言葉が、まさかつつつある。",
+   "vi": "Lời nói: “Không biết ở đâu, không biết đi đâu”."
   },
   "가사 중에 너 가는 길이 너무 지치고 힘들때라는 말이 있어": {
    "en": "You know that the way you go is too tired and difficult.",
    "es": "Por lo tanto, el camino por el que vas es difícil y difícil.",
    "id": "Dalam perjalanan Anda, jalan yang Anda jalankan terlalu sulit dan sulit.",
+   "ja": "あなたがたの道のりは、疲れすぎて、困難な時である。",
    "pt-BR": "Acho que o caminho que você está indo é muito difícil e difícil.",
    "ru": "Вы говорите, что дорога к вам очень сложная и сложная.",
    "th": "ในช่วงเวลาที่คุณพูดว่าเส้นทางที่คุณไปเป็นเรื่องยากและยากมาก",
@@ -1260,6 +1263,7 @@
   "건강해지는 날을 상상하며 그린 그림이에요 🍀": {
    "en": "Imagine a healthy day.",
    "es": "Imagina un día saludable.",
+   "id": "Mengingat hari-hari yang sehat, gambar hijau.",
    "ja": "健康の日を想像してグリーン画像",
    "pt-BR": "Imagine um dia saudável e uma imagem verde.",
    "ru": "Здоровый день и зеленый образ.",
@@ -1357,7 +1361,9 @@
    "ja": "サブスクリプションと好みは大きな励ましになります。",
    "pt-BR": "O amor e a felicidade são muito bons. ❤️",
    "ru": "Подобная и хорошая поддержка. ❤️",
-   "vi": "Ưu đãi và sự ủng hộ rất lớn. ❤️"
+   "vi": "Ưu đãi và sự ủng hộ rất lớn. ❤️",
+   "zh-Hans": "订阅和喜爱是巨大的鼓励。",
+   "zh-Hant": "訂閱和喜愛是巨大的鼓勵。"
   },
   "구독과 좋아요로 응원해 주세요!": {
    "en": "Please encourage and support!",
@@ -1451,6 +1457,7 @@
   },
   "급식들은 못 깨는 타워 그림 커버 🎨🗼 | 급못타 송": {
    "en": "It is not the tower, but the tower is the tower.",
+   "id": "Menara-menara yang tidak dapat dipecah-belah menara lukisan penutup",
    "ja": "食食は壊れない塔 絵 カバー  ♰ 急落タ 歌",
    "ru": "Крестьяне не разрывают башню картины покрытия ♰",
    "th": "สะเร็งไม่ทําลายทาวเวอร์วาดเคลือบ ḳ ระยําเพลง",
@@ -1831,15 +1838,19 @@
    "vi": "Roxy cũng muốn xem hình ảnh của tôi."
   },
   "로이킴님도 제 그림을 봐주시면 좋겠어요🌸": {
+   "en": "I would like to see my painting.",
    "ja": "ロイヤルも私の絵を見たい。",
    "ru": "Я бы хотел, чтобы Роклин смотрил на мою картину.",
    "vi": "Roxy cũng muốn xem bức tranh của tôi."
   },
   "로이킴님의 봄이 와도를 직접 그려봤어요🌸": {
+   "es": "La Primavera de Rocky lo veo.",
    "id": "Musim semi, saya sendiri menonton film ini.",
    "ja": "ロイキムの春は、ワイドを自分で描いた。",
    "pt-BR": "A Primavera de Roxy foi a primeira vez.",
-   "th": "ฤดูใบไม้ผลิของ Rocky ได้วาดตัวเอง"
+   "th": "ฤดูใบไม้ผลิของ Rocky ได้วาดตัวเอง",
+   "zh-Hans": "罗伊克的春天,我自己看到了。",
+   "zh-Hant": "羅伊克的春天,我自己看到了。"
   },
   "마녀 (미나)": {
    "en": "Mina the Witch",
@@ -2394,6 +2405,7 @@
    "zh-Hant": "你會送給悲傷的朋友哪一片葉子：希望、信念、愛還是好運？"
   },
   "소연(SOYEON)의 '퇴사할게여 (Narr. 기안84)'를 듣고,": {
+   "ja": "ソヨンの「退去するよ(ノル・ギャン84)」を聞き、",
    "th": "เมื่อฉันได้ยินคําพูดของ Soyeon (Narr.Gian.84)",
    "vi": "Nghe nghe tiếng “Narr.Gian 84” của Soyeon,",
    "zh-Hans": "听到《苏<unk>》的《离开吧》(Narr.吉安84)",
@@ -2572,6 +2584,7 @@
    "id": "Salam!Saya seorang artis kelas 3 sekolah rendah.",
    "ja": "こんにちは!私は小学校3年生です。",
    "pt-BR": "Olá, eu sou um artista de 3o ano de escola.",
+   "ru": "Здравствуйте, я артист 3-го класса.",
    "th": "สวัสดี! ฉันเป็นศิลปินชั้นเรียนที่ 3",
    "vi": "Xin chào!Tôi là một nghệ sĩ lớp 3 tiểu học."
   },
@@ -2716,6 +2729,7 @@
    "zh-Hant": "被詛咒永遠跳舞的芭蕾舞娃娃"
   },
   "영상이 마음에 드셨다면 구독과 좋아요, 따뜻한 댓글로 응원 부탁드립니다! 🧩❤️": {
+   "en": "If you liked the video, subscription and good, please encourage with warm comments! ❤️",
    "es": "Si te gustó el video y te gustó la subscripción, por favor, por favor! ❤️",
    "id": "Jika Anda menyukai video ini, Anda akan senang dengan langganan dan komentar yang hangat, tolong dukung! ❤️",
    "ja": "ビデオが気に入ったら、ぜひ、温かいコメントで応援してください! ❤️",
@@ -2908,7 +2922,9 @@
    "ja": "わたしたちを支えず、あの広い海に向かって",
    "ru": "Не перестаньте идти к нам, к огромному морю.",
    "th": "อย่าให้เราไปสู่ทะเลที่กว้างขวาง",
-   "vi": "Đừng để chúng tôi đi, hướng đến biển rộng lớn đó"
+   "vi": "Đừng để chúng tôi đi, hướng đến biển rộng lớn đó",
+   "zh-Hans": "不要支持我们,走向那大海。",
+   "zh-Hant": "不要支持我們,走向那大海。"
   },
   "우리도 가끔 공부나 숙제가 너무 힘들고": {
    "id": "Kadang-kadang kita belajar dan melakukan tugas yang sulit.",
@@ -3026,6 +3042,7 @@
   },
   "이 그림들을 완성하려고 20일 동안 가사를 수십 번 넘게 들으며 고민해서 그렸어요.": {
    "en": "For more than 20 days, I listened to the stories and thought about the paintings.",
+   "es": "Durante 20 días, he escuchado y pensado más de una decena de poemas para completar estas pinturas.",
    "id": "Selama 20 hari, saya telah mendengar dan merenungkan lebih dari puluhan cerita untuk menyelesaikan lukisan ini.",
    "ja": "この絵を完成させるために20日間、数十回以上詩を聴き、考えて描いた。",
    "pt-BR": "Durante mais de 20 dias, ele ouviu e pensou em mais de uma dúzia de histórias para concluir essas pinturas.",
@@ -3244,6 +3261,7 @@
   "입니다 🎨": {
    "es": "Es",
    "ja": "↓↓↓",
+   "ru": "Это",
    "zh-Hans": "是",
    "zh-Hant": "是"
   },
@@ -3793,6 +3811,8 @@
    "id": "Ya .",
    "ja": "↓↓↓",
    "pt-BR": "É .",
+   "ru": "Да ↓↓",
+   "th": "นี่คือ",
    "zh-Hans": "是的。",
    "zh-Hant": "是的。"
   },
@@ -3872,6 +3892,7 @@
    "id": "Saya sendiri yang membayangkan gambar-gambar itu!",
    "ja": "自分で想像したシーンを見ました!",
    "pt-BR": "Vou ver as cenas que eu imaginava!",
+   "ru": "Я сам смотрю те сцены, которые у меня есть!",
    "vi": "Tôi đã tự mình xem những hình ảnh mà tôi tưởng tượng!",
    "zh-Hans": "我自己想象的场景!",
    "zh-Hant": "我自己想象的場景!"
@@ -3904,6 +3925,7 @@
    "en": "Let me be a little beautiful, so that I can reach your heart!",
    "id": "Cukuplah sedikit hati-hati, agar aku bisa bersemangat!",
    "ja": "ほんの少し、真面目に触れるように、美しく見てください!",
+   "th": "ปล่อยให้ดูสวยงามเล็กน้อยเพื่อให้ฉันสามารถเข้าถึงความจริงใจ!",
    "vi": "Thật là ngọt ngào, hãy để cho tôi cảm thấy thật sự!"
   },
   "좋게 보셨다면 좋아요와 구독 부탁드려요!": {
@@ -3983,10 +4005,12 @@
   "초4가 그린 소연(SOYEON) '퇴사할게여'": {
    "ja": "第4話 グリーン・ソーヨン「離れるよ」",
    "pt-BR": "A 4a edição do “Green Soyeon” vai sair.",
+   "th": "เซินเจิ้น 4 ดอกกุญแจสีเขียว (SOYEON) ฉันจะออก",
    "zh-Hans": "第4集 绿色小说(SOYEON)《我要离开》",
    "zh-Hant": "第4集 綠色小說(SOYEON)《我要離開》"
   },
   "초4가 그린 악뮤 '기쁨 슬픔 아름다운 마음' 뮤비 🎨": {
+   "en": "The 4th is Green Bad Mu 'Happiness, Sadness, Beautiful Heart' Movie",
    "es": "4 de la película \"La alegría, la tristeza, el corazón hermoso\"",
    "id": "“Kesejahteraan dan kesedihan yang indah” – Musim 4",
    "ja": "第4話 グリーン・ダム「喜び悲しみ美しい心」 ミュビー",
@@ -4246,9 +4270,11 @@
   },
   "한 장면 한 장면 정성껏 완성했습니다.": {
    "en": "One scene has been completed.",
+   "id": "Salah satu pemandangan telah selesai.",
    "ja": "ひとつのシーンが完結しました。",
    "pt-BR": "Uma cena foi concluída.",
    "ru": "С одной сценой все закончилось.",
+   "th": "สภาพแวดล้อมหนึ่งเสร็จสมบูรณ์",
    "vi": "Một đoạn trích đã hoàn thành.",
    "zh-Hans": "一场场景一场完美完成。",
    "zh-Hant": "一場場景一場完美完成。"
@@ -4376,6 +4402,7 @@
    "en": "Let’s swim together like a white bear!",
    "es": "¡Que nademos como un caballo blanco!",
    "id": "Mari kita berenang bersama-sama seperti ikan paus putih!",
+   "ja": "白いクジラみたいに泳ぐ!",
    "pt-BR": "Vamos nadar juntos como uma baleia branca!",
    "ru": "Пусть мы вместе плывем, как белая птица!",
    "th": "เรามาไปสว่านเหมือนกระต่ายสีขาว",
@@ -4456,8 +4483,10 @@
   "🎵 원곡: 마녀의 레시피 – 해봄": {
    "en": "The Witch’s Recipe – Spring",
    "es": "Receta de la bruja - Primavera",
+   "id": "Lirik Lagu Penyihir - Musim Panas",
    "ja": "原題:魔女のレシピ - 春",
    "pt-BR": "A Caminhada da Bruxa - A Caminha da Bruxa",
+   "th": "ภาษาไทย: สูตรของ巫婆 - ฤดูใบไม้ผลิ",
    "zh-Hans": "此分類上一篇: 魔女的食谱 - 夏春",
    "zh-Hant": "此分類上一篇: 魔女的食譜 - 夏春"
   },
