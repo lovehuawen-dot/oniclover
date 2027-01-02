@@ -509,3 +509,32 @@ for _f in Path('.').rglob('*.html'):
     _s=re.sub(r'<img src="(/studio/[^"]+\.webp)" alt="" width="32" height="32"([^>]*)>([^<]+)</button>',lambda m:'<img src="'+m.group(1)+'" alt="'+_esc(html.unescape(m.group(3)))+'" width="32" height="32"'+m.group(2)+'>'+m.group(3)+'</button>',_s)
     _s=re.sub(r'<img\b[^>]*>',_fix_dec,_s)
     if _s!=_o: _f.write_text(_s)
+
+# Keep generated structured data valid for Google Search Console: VideoObject uploadDate needs a timezone and ProfilePage mainEntity must be a Person or Organization.
+def _fix_schema(m):
+    pre,raw,post=m.group(1),m.group(2),m.group(3)
+    try: obj=json.loads(raw)
+    except Exception: return m.group(0)
+    changed=False
+    def walk(o):
+        nonlocal changed
+        if isinstance(o,dict):
+            if o.get('@type')=='VideoObject':
+                u=o.get('uploadDate')
+                if isinstance(u,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',u):
+                    o['uploadDate']=u+'T00:00:00+09:00'; changed=True
+            if o.get('@type')=='ProfilePage':
+                me=o.get('mainEntity')
+                if isinstance(me,dict) and me.get('@type')=='Thing':
+                    me['@type']='Person'; changed=True
+            for v in o.values(): walk(v)
+        elif isinstance(o,list):
+            for v in o: walk(v)
+    walk(obj)
+    if not changed: return m.group(0)
+    return pre+json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c')+post
+for _f in Path('.').rglob('*.html'):
+    if any(x.startswith('.') for x in _f.parts): continue
+    _s=_f.read_text()
+    _n=re.sub(r'(<script[^>]*type="application/ld\+json"[^>]*>)(.*?)(</script>)',_fix_schema,_s,flags=re.S)
+    if _n!=_s: _f.write_text(_n)
