@@ -423,7 +423,8 @@
    "zh-Hant": "(原名:ONICLOVER)"
   },
   "(초3) iPad Procreate 애니메이션 움직임만 AI(klingai, hailuoai)로 만들어보았어요.": {
-   "th": "(second 3) iPad Procreate การเคลื่อนไหวของภาพเคลื่อนไหวได้สร้างขึ้นโดย AI (klingai, hailuoai) เท่านั้น"
+   "th": "(second 3) iPad Procreate การเคลื่อนไหวของภาพเคลื่อนไหวได้สร้างขึ้นโดย AI (klingai, hailuoai) เท่านั้น",
+   "vi": "(Phần 3) iPad Procreate hoạt hình chuyển động chỉ được thực hiện bởi AI (klingai, hailuoai)."
   },
   "(초3) – iPad Procreate 애니메이션 움직임 : AI(klingai, hailuoai)로 만들어보았어요.": {
    "es": "(Segundo 3) – Movimiento de animación de iPad Procreate: Creado con AI (klingai, hailuoai).",
@@ -1055,6 +1056,7 @@
   "Wildflower | Korean Poetry Reading | OniClover": {
    "en": "Wildflower | Korean Poetry Reading | OniClover",
    "es": "La poesía coreana de la flor salvaje de la lectura de la poesía coreana",
+   "id": "Puisi Bahasa Korea Puisi Bahasa Jepang Puisi Bahasa Inggris Puisi Bahasa Indonesia Puisi Bahasa Cina Puisi Bahasa Inggeris Puisi",
    "ja": "ワイルド・フラワー 韓国語 詩 読書 オニクロバー",
    "pt-BR": "Livro da poesia coreana Leitura OniClover",
    "ru": "Корейская поэзия Читать Корейская поезия Читать ОниКловер",
@@ -1248,6 +1250,7 @@
    "en": "You know that the way you go is too tired and difficult.",
    "es": "Por lo tanto, el camino por el que vas es difícil y difícil.",
    "id": "Dalam perjalanan Anda, jalan yang Anda jalankan terlalu sulit dan sulit.",
+   "pt-BR": "Acho que o caminho que você está indo é muito difícil e difícil.",
    "ru": "Вы говорите, что дорога к вам очень сложная и сложная.",
    "th": "ในช่วงเวลาที่คุณพูดว่าเส้นทางที่คุณไปเป็นเรื่องยากและยากมาก",
    "vi": "Trong cuộc sống, con đường đi quá mệt mỏi và khó khăn.",
@@ -1261,6 +1264,7 @@
    "pt-BR": "Imagine um dia saudável e uma imagem verde.",
    "ru": "Здоровый день и зеленый образ.",
    "th": "รูปภาพสีเขียวสําหรับวันสุขภาพ",
+   "vi": "Chụp ảnh ngày khỏe mạnh",
    "zh-Hans": "想象健康的日子,绿色图像",
    "zh-Hant": "想象健康的日子,綠色圖像"
   },
@@ -2718,6 +2722,7 @@
    "pt-BR": "Se você gostou do vídeo, por favor, por favor! ❤️",
    "ru": "Если вам понравилось видео, пожалуйста, пожалуйста, приветствуйте его с теплым комментарием!",
    "th": "หากคุณชอบวิดีโอสมัครสมาชิกและดีโปรดให้คําตอบที่อบอุ่น",
+   "vi": "Nếu bạn thích video này, đăng ký và thích, vui lòng tham gia với bình luận ấm áp! ❤️",
    "zh-Hans": "如果你喜欢这张视频,订阅和好,请用温暖的评论鼓励! ❤️",
    "zh-Hant": "如果你喜歡這張視頻,訂閱和好,請用溫暖的評論鼓勵! ❤️"
   },
@@ -2740,10 +2745,12 @@
    "ja": "はい ↓",
    "pt-BR": "É <unk>",
    "ru": "Да",
+   "th": "นี่",
    "zh-Hans": "是 ↓",
    "zh-Hant": "是 ↓"
   },
   "오늘 하루도 신나게 보내자! 🔥": {
+   "en": "Let us enjoy the day today!",
    "es": "¡Feliz día de hoy!",
    "ja": "今日も楽しみに過ごせます!!",
    "pt-BR": "Vamos passar um dia feliz! 🙂",
@@ -2755,6 +2762,7 @@
   },
   "오늘 하루를 축제처럼 신나고 소중하게 보냈으면 좋겠어!": {
    "en": "I would like to have a fun and valuable day today!",
+   "es": "Espero que este día sea tan agradable y agradable como un día festivo.",
    "id": "Semoga hari ini menjadi hari yang menyenangkan dan berharga!",
    "ja": "今日は、お祭りとして楽しみにして頂きたいと思います!",
    "pt-BR": "Espero que este dia tenha sido tão bom e agradável!",
@@ -2905,7 +2913,8 @@
   "우리도 가끔 공부나 숙제가 너무 힘들고": {
    "id": "Kadang-kadang kita belajar dan melakukan tugas yang sulit.",
    "ja": "勉強や仕事は時々大変です。",
-   "ru": "Иногда мы учимся и занимаемся трудом."
+   "ru": "Иногда мы учимся и занимаемся трудом.",
+   "vi": "Đôi khi việc học cũng rất khó khăn."
   },
   "우산을 방패로 쓰는 고양이 소녀예요. 말끝마다 ‘냥’을 붙여요.": {
    "en": "Who is this friend winking at?",
@@ -3114,7 +3123,9 @@
    "id": "Gambar-gambar ini membayangkan resep penyihirnya.",
    "ja": "このビデオは、ハバムの魔女のレシピを想像するシーン。",
    "ru": "В этом видео вы можете представить, как выглядит Рецепт ведьмы.",
-   "vi": "Đây là hình ảnh chụp ảnh của cô phù thủy."
+   "vi": "Đây là hình ảnh chụp ảnh của cô phù thủy.",
+   "zh-Hans": "看完这张照片,想象一下魔女的食谱。",
+   "zh-Hant": "看完這張照片,想象一下魔女的食譜。"
   },
   "이번에 읽은 동시는 김환식 시인의 「여름방학」입니다.": {
    "en": "This time, I read the “Summer Vacation” of Kim Jong-un.",
@@ -3987,6 +3998,7 @@
   "초4가 그린 악뮤 소문의 낙원": {
    "en": "The 4th of the Green Bad Rumors Paradise.",
    "ja": "第4章 緑の悪の噂の楽園",
+   "pt-BR": "4o - O Paraíso das ruínas do mal-intencionado",
    "th": "วินาที 4 เป็นสวรรค์ของเสียงรบกวนเขียว",
    "zh-Hans": "第4章 绿色邪恶的谣言天堂",
    "zh-Hant": "第4章 綠色邪惡的謠言天堂"
@@ -3995,6 +4007,7 @@
    "es": "El 4 de septiembre, el Colegio Verde, para los amigos que van a la escuela / Kim Nanjing - más que la primavera",
    "id": "4Green Picture untuk teman-teman yang pergi ke sekolah hijau / Kim Nanjing - lebih dari Anda di musim semi",
    "ja": "第4話 緑の旅の友人のための緑の絵 / キムナイン - 春の内よりあなたを",
+   "pt-BR": "Página 4 - Pintura verde para um amigo que vai para a escola verde / Kim Nanjing - mais do que você na primavera",
    "th": "ช่วงที่ 4 เป็นสีเขียวสําหรับเพื่อนที่ไป / จิห์น - กินฤดูใบไม้ผลิ - คุณมากกว่า",
    "zh-Hans": "第4章 绿色去上学的朋友的绿色画 / 金纳宁 - 春天之内比你",
    "zh-Hant": "第4章 綠色去上學的朋友的綠色畫 / 金納寧 - 春天之內比你"
@@ -4052,6 +4065,7 @@
    "id": "Artist Sekolah Dasar 3 Tahun",
    "ja": "小学校3年生アーティスト",
    "pt-BR": "Artista da 3a classe primária.",
+   "ru": "Художник 3-го класса",
    "th": "วิทยาลัยศิลปินชั้นเรียน 3",
    "vi": "Nghệ sĩ lớp 3 tiểu học"
   },
@@ -4136,6 +4150,7 @@
   },
   "케이팝 MV를 그림으로 표현한 새로운 커버": {
    "en": "New cover to display the Cape Pop MV as a picture",
+   "es": "Un nuevo cubierto que representa el MV de Cape Pop",
    "id": "Peta baru yang menggambarkan Cape Pop MV",
    "ja": "キャップポップMVを画像で表現する新しいカバー",
    "pt-BR": "Um novo coberto que mostra o Cappup MV como uma imagem",
